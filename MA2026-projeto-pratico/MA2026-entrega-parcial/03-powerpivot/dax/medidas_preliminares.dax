@@ -1,0 +1,140 @@
+// =============================================================
+// TechJobs_03_PowerPivot.xlsx -- medidas preliminares (Etapa 3)
+// Tabela-base de todas as medidas: fVagas
+// Separador: vírgula (padrão). No Excel pt-BR, digitar com ";".
+// Exportado do Modelo de Dados em 28/11/2026: 45 medidas.
+// =============================================================
+// Quantos anúncios de vaga foram coletados? (KPI Volume Total de Vagas) -- Inteiro
+Anúncios := COUNTROWS ( fVagas )
+
+// Quantas vagas diferentes, sem contar repostagens e o mesmo anúncio em vários portais? -- Inteiro
+Vagas Distintas := DISTINCTCOUNT ( fVagas[Chave_Vaga] )
+
+// Que parcela dos anúncios é republicação de uma vaga já vista? -- Porcentagem
+% Repostagem := DIVIDE ( CALCULATE ( [Anúncios], fVagas[Repostagem] = "Sim" ), [Anúncios] )
+
+// Quantas empresas diferentes anunciaram? -- Inteiro
+Empresas Anunciantes := DISTINCTCOUNT ( fVagas[Cod_Empresa] )
+
+// Quantos anúncios são 100% remotos? -- Inteiro
+Anúncios Remotos := CALCULATE ( [Anúncios], dModalidade[Modalidade] = "Remoto" )
+
+// Anúncios que informam a modalidade (denominador das proporções) -- Inteiro
+Anúncios com Modalidade := CALCULATE ( [Anúncios], dModalidade[Modalidade] <> "Não informado" )
+
+// Proporção de anúncios remotos entre os que informam a modalidade (KPI Remoto x Presencial/Híbrido) -- Porcentagem
+% Remoto (Vagas) := DIVIDE ( [Anúncios Remotos], [Anúncios com Modalidade] )
+
+// Que parcela dos anúncios informa a modalidade? -- Porcentagem
+% Modalidade Informada := DIVIDE ( [Anúncios com Modalidade], CALCULATE ( [Anúncios], ALL ( dModalidade ) ) )
+
+// Participação de cada modalidade no total de anúncios (usar com dModalidade nas linhas) -- Porcentagem
+% do Total de Modalidades := DIVIDE ( [Anúncios], CALCULATE ( [Anúncios], ALL ( dModalidade ) ) )
+
+// Variação dos anúncios contra o mês anterior -- Porcentagem
+Cresc. MoM % := VAR Atual = [Anúncios] VAR Anterior = CALCULATE ( [Anúncios], DATEADD ( dCalendario[Data], -1, MONTH ) ) RETURN IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+
+// Anúncios que listam pelo menos uma tecnologia/competência -- Inteiro
+Anúncios com Skills := DISTINCTCOUNT ( fVagaTecnologia[ID_Vaga] )
+
+// Quantas vezes as tecnologias aparecem nos anúncios -- Inteiro
+Menções de Tecnologia := COUNTROWS ( fVagaTecnologia )
+
+// Em que % dos anúncios (com skills) a tecnologia é pedida? (KPI Ranking de Tecnologias) -- Porcentagem
+% Vagas que Pedem := DIVIDE ( [Anúncios com Skills], CALCULATE ( [Anúncios com Skills], ALL ( dTecnologia ) ) )
+
+// Posição da tecnologia no ranking de demanda (1 = mais pedida) -- Inteiro
+Ranking Tecnologia := IF ( HASONEVALUE ( dTecnologia[Tecnologia] ), RANKX ( ALL ( dTecnologia[Tecnologia] ), [Menções de Tecnologia] ) )
+
+// Quantas tecnologias/competências cada anúncio pede, em média -- Decimal
+Skills por Vaga := DIVIDE ( [Menções de Tecnologia], [Anúncios com Skills] )
+
+// Em que % dos anúncios Python é pedido? -- Porcentagem
+% Vagas Pedem Python := CALCULATE ( [% Vagas que Pedem], dTecnologia[Tecnologia] = "Python" )
+
+// Em que % dos anúncios SQL é pedido? -- Porcentagem
+% Vagas Pedem SQL := CALCULATE ( [% Vagas que Pedem], dTecnologia[Tecnologia] = "SQL" )
+
+// Quantos profissionais responderam à pesquisa (com salário)? -- Inteiro
+Respondentes := COUNTROWS ( fPesquisa )
+
+// Salário médio estimado (ponto médio da faixa) – KPI Média Salarial por Cargo e Senioridade -- Moeda (R$)
+Salário Médio (Pesquisa) := AVERAGE ( fPesquisa[Salario_Estimado] )
+
+// Salário mediano estimado (menos sensível às faixas extremas) -- Moeda (R$)
+Salário Mediano (Pesquisa) := MEDIAN ( fPesquisa[Salario_Estimado] )
+
+// Salário médio de quem está no nível Júnior (referência para as vagas de entrada) -- Moeda (R$)
+Salário Júnior (Pesquisa) := CALCULATE ( [Salário Médio (Pesquisa)], dSenioridade[Senioridade] = "Júnior" )
+
+// Quanto o salário médio mudou da edição 2024 para a 2025-2026? -- Porcentagem
+Variação Salarial 2024-2025 % := VAR S25 = CALCULATE ( [Salário Médio (Pesquisa)], fPesquisa[Ano_Pesquisa] = 2025 ) VAR S24 = CALCULATE ( [Salário Médio (Pesquisa)], fPesquisa[Ano_Pesquisa] = 2024 ) RETURN DIVIDE ( S25 - S24, S24 )
+
+// Proporção de profissionais em modelo 100% remoto (entre os que informam) -- Porcentagem
+% Remoto (Profissionais) := DIVIDE ( CALCULATE ( [Respondentes], dModalidade[Modalidade] = "Remoto" ), CALCULATE ( [Respondentes], dModalidade[Modalidade] <> "Não informado" ) )
+
+// Diferença entre o % de profissionais remotos e o % de vagas remotas (pontos percentuais) -- Porcentagem
+Gap Remoto (p.p.) := [% Remoto (Profissionais)] - [% Remoto (Vagas)]
+
+// Que % dos profissionais usa Python no dia a dia? -- Porcentagem
+% Usa Python (Profissionais) := DIVIDE ( CALCULATE ( [Respondentes], fPesquisa[Usa_Python] = 1 ), CALCULATE ( [Respondentes], NOT ISBLANK ( fPesquisa[Usa_Python] ) ) )
+
+// Que % dos profissionais usa SQL no dia a dia? -- Porcentagem
+% Usa SQL (Profissionais) := DIVIDE ( CALCULATE ( [Respondentes], fPesquisa[Usa_SQL] = 1 ), CALCULATE ( [Respondentes], NOT ISBLANK ( fPesquisa[Usa_SQL] ) ) )
+
+// Linhas da fato de vagas (= aceitas na Etapa 2) -- Inteiro
+Conf Linhas fVagas := COUNTROWS ( fVagas )
+
+// Linhas de Rejeitados (vagas) -- Inteiro
+Conf Linhas Rejeitados := COUNTROWS ( Rejeitados )
+
+// Aceitas + rejeitadas (= registros de vagas lidos na Etapa 2) -- Inteiro
+Conf Linhas Lidas := [Conf Linhas fVagas] + [Conf Linhas Rejeitados]
+
+// Linhas da fato da pesquisa -- Inteiro
+Conf Linhas fPesquisa := COUNTROWS ( fPesquisa )
+
+// Linhas de Rejeitados_Pesquisa -- Inteiro
+Conf Linhas Rejeitados Pesquisa := COUNTROWS ( Rejeitados_Pesquisa )
+
+// Aceitas + rejeitadas (= respostas lidas na Etapa 2) -- Inteiro
+Conf Linhas Lidas Pesquisa := [Conf Linhas fPesquisa] + [Conf Linhas Rejeitados Pesquisa]
+
+// Linhas da ponte vaga x tecnologia -- Inteiro
+Conf Linhas Ponte := COUNTROWS ( fVagaTecnologia )
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Fonte := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dFonte[Fonte] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Empresa := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dEmpresa[Empresa] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Area := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dArea[Area] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Senioridade := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dSenioridade[Ordem] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Modalidade := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dModalidade[Descricao] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem UF := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dUF[Regiao] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Vagas sem Data := COUNTROWS ( FILTER ( fVagas, ISBLANK ( RELATED ( dCalendario[Mes] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Ponte sem Tecnologia := COUNTROWS ( FILTER ( fVagaTecnologia, ISBLANK ( RELATED ( dTecnologia[Tecnologia] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Pesquisa sem Area := COUNTROWS ( FILTER ( fPesquisa, ISBLANK ( RELATED ( dArea[Area] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Pesquisa sem Senioridade := COUNTROWS ( FILTER ( fPesquisa, ISBLANK ( RELATED ( dSenioridade[Ordem] ) ) ) ) + 0
+
+// FK órfã: deve ser 0 -- Inteiro
+Conf Pesquisa sem UF := COUNTROWS ( FILTER ( fPesquisa, ISBLANK ( RELATED ( dUF[Regiao] ) ) ) ) + 0
+
+// Chaves primárias repetidas nas dimensões: deve ser 0 -- Inteiro
+Conf PK Duplicada := ( COUNTROWS ( dFonte ) - DISTINCTCOUNT ( dFonte[Cod_Fonte] ) ) + ( COUNTROWS ( dEmpresa ) - DISTINCTCOUNT ( dEmpresa[Cod_Empresa] ) ) + ( COUNTROWS ( dArea ) - DISTINCTCOUNT ( dArea[Cod_Area] ) ) + ( COUNTROWS ( dSenioridade ) - DISTINCTCOUNT ( dSenioridade[Senioridade] ) ) + ( COUNTROWS ( dModalidade ) - DISTINCTCOUNT ( dModalidade[Modalidade] ) ) + ( COUNTROWS ( dUF ) - DISTINCTCOUNT ( dUF[UF] ) ) + ( COUNTROWS ( dTecnologia ) - DISTINCTCOUNT ( dTecnologia[Cod_Tecnologia] ) ) + ( COUNTROWS ( dCalendario ) - DISTINCTCOUNT ( dCalendario[Data] ) )

@@ -1,0 +1,2724 @@
+{
+  "name": "TechJobs_Dashboard",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "pt-BR",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "pt-BR",
+    "tables": [
+      {
+        "name": "_Medidas",
+        "description": "Tabela só de medidas (Seção 4.5 do guia).",
+        "lineageTag": "4e0fcf0f-8a09-515a-84b8-0e480471d2ce",
+        "columns": [
+          {
+            "name": "Coluna1",
+            "dataType": "string",
+            "sourceColumn": "Coluna1",
+            "isHidden": true,
+            "summarizeBy": "none",
+            "lineageTag": "34ddc327-4bd5-509d-9949-57e44d5a6e59"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Anúncios",
+            "expression": "COUNTROWS ( fato_vagas )",
+            "displayFolder": "01 Vagas",
+            "lineageTag": "652c1e9f-4948-53c7-9873-96c5e8888e3f",
+            "formatString": "#,0",
+            "description": "Anúncios de vaga aceitos (Etapa III: [Anúncios])."
+          },
+          {
+            "name": "Vagas Distintas",
+            "expression": "DISTINCTCOUNT ( fato_vagas[chave_vaga] )",
+            "displayFolder": "01 Vagas",
+            "lineageTag": "46d8412a-3501-53a1-8134-892399bd1e60",
+            "formatString": "#,0",
+            "description": "A mesma vaga publicada em datas/portais diferentes conta uma vez."
+          },
+          {
+            "name": "% Repostagem",
+            "expression": "DIVIDE ( CALCULATE ( [Anúncios], fato_vagas[repostagem] = \"Sim\" ), [Anúncios] )",
+            "displayFolder": "01 Vagas",
+            "lineageTag": "7c77f7d9-eace-5674-97c4-5c8d5cdefa0a",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Empresas Anunciantes",
+            "expression": "DISTINCTCOUNT ( fato_vagas[cod_empresa] )",
+            "displayFolder": "01 Vagas",
+            "lineageTag": "1d0c9221-2257-5ca0-b1be-301e3acaf61e",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Média Mensal da Área",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( [Anúncios], ALL ( dim_tempo ) ),",
+              "    CALCULATE ( DISTINCTCOUNT ( dim_tempo[ano_mes] ), ALL ( dim_tempo ) )",
+              ")"
+            ],
+            "displayFolder": "01 Vagas",
+            "lineageTag": "e1a7b1c4-acee-545c-bb55-899b64729046",
+            "formatString": "#,0.0",
+            "description": "Anúncios por mês no período inteiro (base da consulta C5)."
+          },
+          {
+            "name": "% da Média Mensal",
+            "expression": [
+              "IF (",
+              "    NOT ISBLANK ( [Média Mensal da Área] ),",
+              "    DIVIDE ( [Anúncios] + 0, [Média Mensal da Área] )",
+              ")"
+            ],
+            "displayFolder": "01 Vagas",
+            "lineageTag": "16432383-674e-5c20-9994-04773c097b87",
+            "formatString": "0.0%",
+            "description": "Mês com oferta abaixo de 50% da média = exceção da C5 (meses sem anúncio aparecem como 0%)."
+          },
+          {
+            "name": "Cor % da Média Mensal",
+            "expression": [
+              "VAR p = [% da Média Mensal]",
+              "RETURN",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        ISBLANK ( p ), \"#EDEDED\",",
+              "        p < 0.5, \"#E8A0A0\",",
+              "        p < 1, \"#F6D98B\",",
+              "        \"#A9D6A3\"",
+              "    )"
+            ],
+            "displayFolder": "01 Vagas",
+            "lineageTag": "1136ed54-e885-5393-9f06-5a4949ec961d",
+            "description": "Fundo do mapa de calor: vermelho abaixo de 50% da média (C5), amarelo abaixo da média, verde acima."
+          },
+          {
+            "name": "Anúncios Mês Anterior",
+            "expression": "CALCULATE ( [Anúncios], DATEADD ( dim_tempo[data], -1, MONTH ) )",
+            "displayFolder": "02 Tempo",
+            "lineageTag": "52bc315c-f1ba-5739-9399-c536dd94bee4",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cresc. MoM %",
+            "expression": [
+              "VAR Atual = [Anúncios]",
+              "VAR Anterior = [Anúncios Mês Anterior]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )"
+            ],
+            "displayFolder": "02 Tempo",
+            "lineageTag": "80ce2ed3-5ebb-5666-af15-d74079bd5877",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "description": "Use só com mês no eixo ou na dica (atenção da Seção 6.2 do guia)."
+          },
+          {
+            "name": "Anúncios Acumulados no Ano",
+            "expression": "TOTALYTD ( [Anúncios], dim_tempo[data] )",
+            "displayFolder": "02 Tempo",
+            "lineageTag": "1f2b7056-39c6-575f-8648-48c7dc163a10",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Anúncios Remotos",
+            "expression": "CALCULATE ( [Anúncios], dim_modalidade[modalidade] = \"Remoto\" )",
+            "displayFolder": "03 Modalidade",
+            "lineageTag": "f789532a-89c0-5564-92ac-1addb6cf079e",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Anúncios com Modalidade",
+            "expression": "CALCULATE ( [Anúncios], dim_modalidade[modalidade] <> \"Não informado\" )",
+            "displayFolder": "03 Modalidade",
+            "lineageTag": "f6884772-cfe3-5438-9fbe-2f4bc9a47adb",
+            "formatString": "#,0"
+          },
+          {
+            "name": "% Remoto (Vagas)",
+            "expression": "DIVIDE ( [Anúncios Remotos], [Anúncios com Modalidade] )",
+            "displayFolder": "03 Modalidade",
+            "lineageTag": "31ad6df7-9b17-5965-ad58-752224bc41cb",
+            "formatString": "0.0%",
+            "description": "Base: anúncios que informam a modalidade (Etapa III)."
+          },
+          {
+            "name": "% Modalidade Informada",
+            "expression": "DIVIDE ( [Anúncios com Modalidade], CALCULATE ( [Anúncios], ALL ( dim_modalidade ) ) )",
+            "displayFolder": "03 Modalidade",
+            "lineageTag": "eb3ab8ae-6755-574d-aa47-8f01bb397c1b",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% do Total de Modalidades",
+            "expression": "DIVIDE ( [Anúncios], CALCULATE ( [Anúncios], ALL ( dim_modalidade ) ) )",
+            "displayFolder": "03 Modalidade",
+            "lineageTag": "1ae43428-4215-534f-8f6d-21510e293884",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Menções de Tecnologia",
+            "expression": "COUNTROWS ( fato_vaga_tecnologia )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "25dcbd53-28b1-5bbb-8f80-9e9b700f89da",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Anúncios com Skills",
+            "expression": "DISTINCTCOUNT ( fato_vaga_tecnologia[id_vaga] )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "f15e5f9f-7c88-511a-b97e-6041aa66930b",
+            "formatString": "#,0"
+          },
+          {
+            "name": "% Vagas que Pedem",
+            "expression": "DIVIDE ( [Anúncios com Skills], CALCULATE ( [Anúncios com Skills], ALL ( dim_tecnologia ) ) )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "eec3b190-c10b-5661-aa26-0517167f982f",
+            "formatString": "0.0%",
+            "description": "Base: anúncios que listam pelo menos uma tecnologia (Etapa III; consulta C1)."
+          },
+          {
+            "name": "Ranking Tecnologia",
+            "expression": [
+              "IF (",
+              "    ISINSCOPE ( dim_tecnologia[tecnologia] ),",
+              "    RANKX ( ALLSELECTED ( dim_tecnologia[tecnologia] ), [Menções de Tecnologia], , DESC, DENSE )",
+              ")"
+            ],
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "b7c6eeb5-9494-5e5f-ba08-b2d12d11e380",
+            "formatString": "#,0",
+            "description": "DENSE: empates na mesma posição (a C1 desempata pelo código). Use com dim_tecnologia[tecnologia] no eixo, sem o código: o código no mesmo visual isola cada linha."
+          },
+          {
+            "name": "% Vagas que Pedem (Top 10)",
+            "expression": [
+              "VAR Posicao = [Ranking Tecnologia]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Posicao ) && Posicao <= 10, [% Vagas que Pedem] )"
+            ],
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "b3139afe-1384-5f6c-89ed-8dbb5f1f5753",
+            "formatString": "0.0%",
+            "description": "Mostra só as 10 primeiras do ranking (substitui o filtro N superior; empate no 10º pode trazer 11)."
+          },
+          {
+            "name": "Skills por Vaga",
+            "expression": "DIVIDE ( [Menções de Tecnologia], [Anúncios com Skills] )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "ed6380fb-6301-559d-b20c-e1c31b87b6d8",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "% Vagas Pedem Python",
+            "expression": "CALCULATE ( [% Vagas que Pedem], dim_tecnologia[tecnologia] = \"Python\" )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "47a01327-8455-5b2f-bd4b-2a693cf9fdbc",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% Vagas Pedem SQL",
+            "expression": "CALCULATE ( [% Vagas que Pedem], dim_tecnologia[tecnologia] = \"SQL\" )",
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "64bf42e3-2496-5765-93aa-ebf0cae31384",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cor Família",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( dim_area[familia] ),",
+              "    \"Desenvolvimento\", \"#2F6DB5\",",
+              "    \"Dados & IA\", \"#7B3FA0\",",
+              "    \"Infraestrutura & Cloud\", \"#2E8B8B\",",
+              "    \"Suporte & Hardware\", \"#C8962E\",",
+              "    \"Qualidade & Segurança\", \"#B5452B\",",
+              "    \"Sistemas & Negócio\", \"#6E8B3D\",",
+              "    \"Design\", \"#D46A9F\",",
+              "    \"#7F7F7F\"",
+              ")"
+            ],
+            "displayFolder": "04 Tecnologias",
+            "lineageTag": "59f4570c-27bb-5daa-8344-8b6466d03cee",
+            "description": "Uma cor fixa por família de área, em todas as páginas."
+          },
+          {
+            "name": "Respondentes",
+            "expression": "COUNTROWS ( fato_pesquisa )",
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "994d74f5-9cf3-5f43-88e8-f9bf858c1e59",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Salário Médio (Pesquisa)",
+            "expression": "AVERAGE ( fato_pesquisa[salario_estimado] )",
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "7d4c14b0-66f5-5b50-a61b-a184be7a26d5",
+            "formatString": "\"R$\" #,0.00"
+          },
+          {
+            "name": "Salário Mediano (Pesquisa)",
+            "expression": "MEDIAN ( fato_pesquisa[salario_estimado] )",
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "7381694d-2c2f-5894-a4c9-1b649028936c",
+            "formatString": "\"R$\" #,0.00"
+          },
+          {
+            "name": "Salário Júnior (Pesquisa)",
+            "expression": "CALCULATE ( [Salário Médio (Pesquisa)], dim_senioridade[senioridade] = \"Júnior\" )",
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "c52561a5-8802-50e8-9863-3b33d2de9841",
+            "formatString": "\"R$\" #,0.00"
+          },
+          {
+            "name": "Variação Salarial 2024-2025 %",
+            "expression": [
+              "VAR S25 = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2025 )",
+              "VAR S24 = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2024 )",
+              "RETURN",
+              "    DIVIDE ( S25 - S24, S24 )"
+            ],
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "7ca4ed79-3e91-5961-8137-ae48659d23d1",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "% Remoto (Profissionais)",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( [Respondentes], dim_modalidade[modalidade] = \"Remoto\" ),",
+              "    CALCULATE ( [Respondentes], dim_modalidade[modalidade] <> \"Não informado\" )",
+              ")"
+            ],
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "0c7d89fa-f48a-5d82-bdd5-1f40dbb02397",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Gap Remoto (p.p.)",
+            "expression": [
+              "VAR Prof = [% Remoto (Profissionais)]",
+              "VAR Vagas = [% Remoto (Vagas)]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Prof ) && NOT ISBLANK ( Vagas ), Prof - Vagas )"
+            ],
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "5af7e6cc-4da9-5fa5-b0a5-5c475da175a8",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "description": "Positivo: os profissionais trabalham mais em remoto do que as vagas oferecem (consulta C6)."
+          },
+          {
+            "name": "% Usa Python (Profissionais)",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( [Respondentes], fato_pesquisa[usa_python] = 1 ),",
+              "    CALCULATE ( [Respondentes], NOT ISBLANK ( fato_pesquisa[usa_python] ) )",
+              ")"
+            ],
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "cae985c1-1512-5e78-a322-ca948d9cd1dc",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% Usa SQL (Profissionais)",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( [Respondentes], fato_pesquisa[usa_sql] = 1 ),",
+              "    CALCULATE ( [Respondentes], NOT ISBLANK ( fato_pesquisa[usa_sql] ) )",
+              ")"
+            ],
+            "displayFolder": "05 Pesquisa",
+            "lineageTag": "60b5e349-bcfc-559a-b3c1-9e19ffc332e5",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Vagas Globais",
+            "expression": "COUNTROWS ( fato_vaga_global )",
+            "displayFolder": "06 Global",
+            "lineageTag": "e3b4a17e-f36a-5605-a18f-853fab0011b1",
+            "formatString": "#,0",
+            "description": "Vagas remotas internacionais (API Remotive). Não respondem a filtros de mês/área/fonte."
+          },
+          {
+            "name": "Vagas Globais com Skills",
+            "expression": "DISTINCTCOUNT ( fato_vaga_global_tecnologia[id_vaga_global] )",
+            "displayFolder": "06 Global",
+            "lineageTag": "f95c9aac-b781-5be6-9d48-09d9831d7597",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Menções Globais",
+            "expression": "COUNTROWS ( fato_vaga_global_tecnologia )",
+            "displayFolder": "06 Global",
+            "lineageTag": "580923f0-403f-5142-a811-fc1c635d6f98",
+            "formatString": "#,0"
+          },
+          {
+            "name": "% Vagas Globais que Pedem",
+            "expression": [
+              "DIVIDE (",
+              "    [Vagas Globais com Skills],",
+              "    CALCULATE ( [Vagas Globais com Skills], ALL ( dim_tecnologia ) )",
+              ")"
+            ],
+            "displayFolder": "06 Global",
+            "lineageTag": "64da70b9-b13e-54a4-8886-f291e01062e6",
+            "formatString": "0.0%",
+            "description": "Mesma regra de [% Vagas que Pedem], sobre as vagas globais (consulta C4)."
+          },
+          {
+            "name": "% Vagas que Pedem (com Demanda Global)",
+            "expression": "IF ( NOT ISBLANK ( [Vagas Globais com Skills] ), [% Vagas que Pedem] + 0 )",
+            "displayFolder": "06 Global",
+            "lineageTag": "88508248-ca74-5537-b5ef-dec3123b2251",
+            "formatString": "0.0%",
+            "description": "% local só para as tecnologias que aparecem nas vagas globais (eixo da C4)."
+          },
+          {
+            "name": "Gap Global (p.p.)",
+            "expression": [
+              "IF (",
+              "    NOT ISBLANK ( [% Vagas Globais que Pedem] ),",
+              "    [% Vagas Globais que Pedem] - ( [% Vagas que Pedem] + 0 )",
+              ")"
+            ],
+            "displayFolder": "06 Global",
+            "lineageTag": "39eccbc0-fc17-5804-a66d-9b80850ea631",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "description": "Positivo: a tecnologia pesa mais nas vagas globais do que na oferta local."
+          },
+          {
+            "name": "Status Dados Globais",
+            "expression": [
+              "VAR Simulados = CALCULATE ( COUNTROWS ( fato_vaga_global ), fato_vaga_global[fonte_api] = \"SIMULADO\" )",
+              "VAR Coleta = MAX ( fato_vaga_global[data_coleta] )",
+              "RETURN",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        ISBLANK ( [Vagas Globais] ), \"Sem vagas globais carregadas\",",
+              "        Simulados > 0, \"Vagas globais SIMULADAS -- dados de demonstração (não tire conclusões)\",",
+              "        \"Vagas globais reais -- API Remotive, coleta de \" & FORMAT ( Coleta, \"dd/MM/yyyy\" )",
+              "    )"
+            ],
+            "displayFolder": "06 Global",
+            "lineageTag": "3419f2d5-b423-59bb-aee4-01a93239690e",
+            "description": "Faixa de aviso da página Remoto & Global (lê fonte_api; some sozinha com dados reais)."
+          },
+          {
+            "name": "Latitude UF",
+            "expression": "IF ( NOT ISBLANK ( [Anúncios] ), MIN ( dim_uf[latitude] ) )",
+            "displayFolder": "07 Mapa",
+            "lineageTag": "768de80b-f753-51f7-b89d-463684af13f4",
+            "formatString": "0.00000",
+            "description": "Latitude da capital da UF (mapa esquemático; BR, EX e ND ficam fora)."
+          },
+          {
+            "name": "Longitude UF",
+            "expression": "IF ( NOT ISBLANK ( [Anúncios] ), MIN ( dim_uf[longitude] ) )",
+            "displayFolder": "07 Mapa",
+            "lineageTag": "91357641-d55f-5231-baaa-ec871a2d0f58",
+            "formatString": "0.00000"
+          },
+          {
+            "name": "Título Executiva",
+            "expression": [
+              "\"Como está a oferta de vagas de TI? -- \"",
+              "    & SELECTEDVALUE ( dim_area[area], \"todas as áreas\" )"
+            ],
+            "displayFolder": "08 Rótulos",
+            "lineageTag": "2439d0d7-9a01-5890-b102-c6577725751e"
+          },
+          {
+            "name": "Período Selecionado",
+            "expression": [
+              "VAR Ini = CALCULATE ( MIN ( fato_vagas[data] ) )",
+              "VAR Fim = CALCULATE ( MAX ( fato_vagas[data] ) )",
+              "RETURN",
+              "    IF (",
+              "        ISBLANK ( Ini ),",
+              "        \"Sem anúncios no período\",",
+              "        \"Anúncios publicados de \" & FORMAT ( Ini, \"dd/MM/yyyy\" ) & \" a \" & FORMAT ( Fim, \"dd/MM/yyyy\" )",
+              "    )"
+            ],
+            "displayFolder": "08 Rótulos",
+            "lineageTag": "c9c8b9b0-f063-5a32-ae41-aa28dc6fc5db"
+          },
+          {
+            "name": "Título Detalhe Área",
+            "expression": "\"Por que a área \" & SELECTEDVALUE ( dim_area[area], \"selecionada\" ) & \" está assim?\" ",
+            "displayFolder": "08 Rótulos",
+            "lineageTag": "59bf2b90-2475-56f8-8db4-4bc77c365ca1"
+          },
+          {
+            "name": "Título Dica Área",
+            "expression": "SELECTEDVALUE ( dim_area[area], \"Várias áreas\" )",
+            "displayFolder": "08 Rótulos",
+            "lineageTag": "381700a7-1a36-5539-a6b7-941a172663d7"
+          },
+          {
+            "name": "Conf Linhas fato_vagas",
+            "expression": "COUNTROWS ( fato_vagas )",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "c57b52a8-f7c4-54e9-85d9-d31f92b4ce89",
+            "formatString": "#,0",
+            "description": "K1: 9.564."
+          },
+          {
+            "name": "Conf Linhas fato_vaga_tecnologia",
+            "expression": "COUNTROWS ( fato_vaga_tecnologia )",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "0d65cc72-9469-5e6c-87ea-7cd0d7c1fdc1",
+            "formatString": "#,0",
+            "description": "K1: 62.796."
+          },
+          {
+            "name": "Conf Linhas fato_pesquisa",
+            "expression": "COUNTROWS ( fato_pesquisa )",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "f31e2ac8-f579-5138-aab9-d0f10a1be545",
+            "formatString": "#,0",
+            "description": "K1: 8.087."
+          },
+          {
+            "name": "Conf Linhas fato_vaga_global",
+            "expression": "COUNTROWS ( fato_vaga_global ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "7c1243a3-f0b1-5272-924e-d9f1e5c72e03",
+            "formatString": "#,0",
+            "description": "24 com o SIMULADO."
+          },
+          {
+            "name": "Conf Vagas sem Fonte",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_fonte[fonte] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "ecaff6ae-2b04-5085-8ae1-d6943b5b6f21",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem Empresa",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_empresa[empresa] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "3eea8229-3688-5716-b65c-b36ce446e92f",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem Área",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_area[area] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "20da6d88-fc2b-5807-a5ba-5fe062636d96",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem Senioridade",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_senioridade[ordem] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "25fc4399-03c0-5414-a97f-9fb0b2b805e1",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem Modalidade",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_modalidade[descricao] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "b09a5ebb-d7c7-5ccb-95df-6307f5a4e9fc",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem UF",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_uf[regiao] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "25d69a72-d770-555c-9e3c-25c6e3f7e76a",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Vagas sem Data",
+            "expression": "COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "3eb9fb0e-6d53-57be-b905-9d9e8184871d",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Ponte sem Tecnologia",
+            "expression": "COUNTROWS ( FILTER ( fato_vaga_tecnologia, ISBLANK ( RELATED ( dim_tecnologia[tecnologia] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "7bd0f10c-097a-5122-911d-60a4a7a5f305",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Ponte sem Data",
+            "expression": "COUNTROWS ( FILTER ( fato_vaga_tecnologia, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "1e27d007-d999-5e7a-8b3f-60407d3f59f5",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Pesquisa sem Área",
+            "expression": "COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_area[area] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "edf92f78-9ce7-5bb2-9659-93202192a4b5",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Pesquisa sem Senioridade",
+            "expression": "COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_senioridade[ordem] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "fceaf57b-2926-5c06-820c-9b7c063b72e8",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Pesquisa sem Modalidade",
+            "expression": "COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_modalidade[descricao] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "9f87adc6-dd0a-541f-a631-66f5fb0412a4",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Pesquisa sem UF",
+            "expression": "COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_uf[regiao] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "5c6d479e-64f2-5da7-b2eb-2f5fb6b4a2a6",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Global sem Tecnologia",
+            "expression": "COUNTROWS ( FILTER ( fato_vaga_global_tecnologia, ISBLANK ( RELATED ( dim_tecnologia[tecnologia] ) ) ) ) + 0",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "2864939a-5506-5e8c-b6e5-2e33eb9cb124",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf PK Duplicada",
+            "expression": [
+              "( COUNTROWS ( dim_fonte ) - DISTINCTCOUNT ( dim_fonte[cod_fonte] ) )",
+              "    + ( COUNTROWS ( dim_empresa ) - DISTINCTCOUNT ( dim_empresa[cod_empresa] ) )",
+              "    + ( COUNTROWS ( dim_area ) - DISTINCTCOUNT ( dim_area[cod_area] ) )",
+              "    + ( COUNTROWS ( dim_senioridade ) - DISTINCTCOUNT ( dim_senioridade[senioridade] ) )",
+              "    + ( COUNTROWS ( dim_modalidade ) - DISTINCTCOUNT ( dim_modalidade[modalidade] ) )",
+              "    + ( COUNTROWS ( dim_uf ) - DISTINCTCOUNT ( dim_uf[uf] ) )",
+              "    + ( COUNTROWS ( dim_tecnologia ) - DISTINCTCOUNT ( dim_tecnologia[cod_tecnologia] ) )",
+              "    + ( COUNTROWS ( dim_tempo ) - DISTINCTCOUNT ( dim_tempo[data] ) )"
+            ],
+            "displayFolder": "99 Conferência",
+            "lineageTag": "eab9ef83-55c5-5dba-a695-a5c90f18cb59",
+            "formatString": "#,0",
+            "description": "Deve ser 0."
+          },
+          {
+            "name": "Conf Dif Skills",
+            "expression": "SUM ( fato_vagas[qtd_skills] ) - [Menções de Tecnologia]",
+            "displayFolder": "99 Conferência",
+            "lineageTag": "b3e5e1d3-93c2-5355-b047-fd222b9e331d",
+            "formatString": "#,0",
+            "description": "Coluna da view (qtd_skills) x medida (linhas da ponte): deve ser 0."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Medidas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// _Medidas -- tabela vazia que so guarda as medidas DAX (Secao 4.5 do guia)",
+                "let",
+                "    Fonte = #table(type table [Coluna1 = text], {})",
+                "in",
+                "    Fonte"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_fonte",
+        "description": "Portal de vagas (view dim_fonte da Etapa IV = dFonte da Etapa III).",
+        "lineageTag": "f56497b5-fae3-5971-b9cb-8bd634e76216",
+        "columns": [
+          {
+            "name": "cod_fonte",
+            "dataType": "string",
+            "sourceColumn": "cod_fonte",
+            "lineageTag": "482ae391-d7c3-51d8-85a9-997537876bb8",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "fonte",
+            "dataType": "string",
+            "sourceColumn": "fonte",
+            "lineageTag": "a0fe3def-dee3-51dd-b7db-e09b80f561a8",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "tipo",
+            "dataType": "string",
+            "sourceColumn": "tipo",
+            "lineageTag": "ebddc019-76ee-5fe1-be4c-395738fdc367",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "dominio",
+            "dataType": "string",
+            "sourceColumn": "dominio",
+            "lineageTag": "753339e4-dec4-52f8-804e-a386c435ed83",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_fonte",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_fonte -- view dim_fonte da Etapa IV (= dFonte da Etapa III)",
+                "// Portal de vagas (view dim_fonte da Etapa IV = dFonte da Etapa III).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT cod_fonte, fonte, tipo, dominio",
+                "         FROM dim_fonte\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"cod_fonte\", type text},",
+                "        {\"fonte\", type text},",
+                "        {\"tipo\", type text},",
+                "        {\"dominio\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_empresa",
+        "description": "Empresa anunciante (view dim_empresa = dEmpresa).",
+        "lineageTag": "a76f8b35-0f86-55ac-8f45-7e819cccfff0",
+        "columns": [
+          {
+            "name": "cod_empresa",
+            "dataType": "string",
+            "sourceColumn": "cod_empresa",
+            "lineageTag": "980d3fd5-a4dd-52a6-811c-772f3f937bc8",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "empresa",
+            "dataType": "string",
+            "sourceColumn": "empresa",
+            "lineageTag": "8dd3b5ed-d462-5c0f-adfc-820fc2453ff7",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "anuncios_coletados",
+            "dataType": "int64",
+            "sourceColumn": "anuncios_coletados",
+            "lineageTag": "57175d15-a886-53e1-ad41-f39ea4eccd69",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_empresa",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_empresa -- view dim_empresa da Etapa IV (= dEmpresa da Etapa III)",
+                "// Empresa anunciante (view dim_empresa = dEmpresa).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT cod_empresa, empresa, anuncios_coletados",
+                "         FROM dim_empresa\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"cod_empresa\", type text},",
+                "        {\"empresa\", type text},",
+                "        {\"anuncios_coletados\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_area",
+        "description": "Area de atuacao em TI e sua familia (view dim_area = dArea).",
+        "lineageTag": "c26cca2f-70e3-571c-95da-06483783865c",
+        "columns": [
+          {
+            "name": "cod_area",
+            "dataType": "string",
+            "sourceColumn": "cod_area",
+            "lineageTag": "1cf4a1d0-cc17-5d59-81b0-0d6e95fb4aa4",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "lineageTag": "82987be3-c6ca-5683-8339-2621b37b3b7f",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "familia",
+            "dataType": "string",
+            "sourceColumn": "familia",
+            "lineageTag": "34ac2904-3b2d-5d0d-88c8-64d06046faa0",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_area",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_area -- view dim_area da Etapa IV (= dArea da Etapa III)",
+                "// Area de atuacao em TI e sua familia (view dim_area = dArea).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT cod_area, area, familia",
+                "         FROM dim_area\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"cod_area\", type text},",
+                "        {\"area\", type text},",
+                "        {\"familia\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_senioridade",
+        "description": "Nivel de senioridade, com a ordem de carreira (view dim_senioridade).",
+        "lineageTag": "2880af56-06d1-5bce-a0b5-e9f8d6523e1e",
+        "columns": [
+          {
+            "name": "senioridade",
+            "dataType": "string",
+            "sourceColumn": "senioridade",
+            "lineageTag": "36d9dc1c-e94e-5c65-a5d2-13c813862a57",
+            "summarizeBy": "none",
+            "sortByColumn": "ordem",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ordem",
+            "dataType": "int64",
+            "sourceColumn": "ordem",
+            "lineageTag": "53f67224-bcc0-5701-aed4-03c98aa7cbc4",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "grupo",
+            "dataType": "string",
+            "sourceColumn": "grupo",
+            "lineageTag": "ff81965b-5a17-5576-b51b-7b1e4741d3a9",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_senioridade",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_senioridade -- view dim_senioridade da Etapa IV (= dSenioridade da Etapa III)",
+                "// Nivel de senioridade, com a ordem de carreira (view dim_senioridade).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT senioridade, ordem, grupo",
+                "         FROM dim_senioridade\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"senioridade\", type text},",
+                "        {\"ordem\", Int64.Type},",
+                "        {\"grupo\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_modalidade",
+        "description": "Presencial, Hibrido, Remoto ou Nao informado (view dim_modalidade).",
+        "lineageTag": "292b103f-20c8-5d9c-89d4-d252f9e863fb",
+        "columns": [
+          {
+            "name": "modalidade",
+            "dataType": "string",
+            "sourceColumn": "modalidade",
+            "lineageTag": "43c481c2-d6cd-5ea5-b264-412d12d60593",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "descricao",
+            "dataType": "string",
+            "sourceColumn": "descricao",
+            "lineageTag": "8357707c-009c-551d-af10-d2bf82a5af38",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_modalidade",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_modalidade -- view dim_modalidade da Etapa IV (= dModalidade da Etapa III)",
+                "// Presencial, Hibrido, Remoto ou Nao informado (view dim_modalidade).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT modalidade, descricao",
+                "         FROM dim_modalidade\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"modalidade\", type text},",
+                "        {\"descricao\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_uf",
+        "description": "UF (mais BR, EX e ND) com as coordenadas da capital (view dim_uf).",
+        "lineageTag": "f5b99266-0ac6-5130-b088-39fe100a4d92",
+        "columns": [
+          {
+            "name": "uf",
+            "dataType": "string",
+            "sourceColumn": "uf",
+            "lineageTag": "393ba9e4-33b4-5d20-bacc-f66ca2858aab",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "estado",
+            "dataType": "string",
+            "sourceColumn": "estado",
+            "lineageTag": "f0143e45-59d2-5323-97bd-4f4db9810d53",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "regiao",
+            "dataType": "string",
+            "sourceColumn": "regiao",
+            "lineageTag": "3c155da4-1f62-5ced-9f8f-03edf956a4a3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "lineageTag": "b02b25c9-910b-52bd-ba31-129e8db1549a",
+            "summarizeBy": "none",
+            "formatString": "0.00000",
+            "dataCategory": "Latitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "lineageTag": "338445bc-d88d-5e3f-87d3-bc98f9cbf4cb",
+            "summarizeBy": "none",
+            "formatString": "0.00000",
+            "dataCategory": "Longitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_uf",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_uf -- view dim_uf da Etapa IV (= dUF da Etapa III)",
+                "// UF (mais BR, EX e ND) com as coordenadas da capital (view dim_uf).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT uf, estado, regiao, latitude, longitude",
+                "         FROM dim_uf\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"uf\", type text},",
+                "        {\"estado\", type text},",
+                "        {\"regiao\", type text},",
+                "        {\"latitude\", type number},",
+                "        {\"longitude\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_tecnologia",
+        "description": "Tecnologia ou competencia pedida nos anuncios (view dim_tecnologia).",
+        "lineageTag": "bd834496-bdb6-579c-b9ca-6e558b034203",
+        "columns": [
+          {
+            "name": "cod_tecnologia",
+            "dataType": "string",
+            "sourceColumn": "cod_tecnologia",
+            "lineageTag": "46b7aa8c-4947-5301-babf-863037bb208b",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "tecnologia",
+            "dataType": "string",
+            "sourceColumn": "tecnologia",
+            "lineageTag": "fb1ecf17-21d2-5356-aedb-13c3c81d28c0",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "tipo",
+            "dataType": "string",
+            "sourceColumn": "tipo",
+            "lineageTag": "c64cdf5d-ba70-5c35-bb60-0d7b40b154df",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_tecnologia",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_tecnologia -- view dim_tecnologia da Etapa IV (= dTecnologia da Etapa III)",
+                "// Tecnologia ou competencia pedida nos anuncios (view dim_tecnologia).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT cod_tecnologia, tecnologia, tipo",
+                "         FROM dim_tecnologia\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"cod_tecnologia\", type text},",
+                "        {\"tecnologia\", type text},",
+                "        {\"tipo\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "dim_tempo",
+        "description": "Calendario de 01/07 a 31/10/2026 (view dim_tempo = dCalendario). Marcada como tabela de datas.",
+        "lineageTag": "b219e160-5521-5112-9881-5b686ee0ef5e",
+        "columns": [
+          {
+            "name": "data",
+            "dataType": "dateTime",
+            "sourceColumn": "data",
+            "lineageTag": "1ccc5a5b-cce0-592c-b0fb-7915a280969c",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isKey": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ano",
+            "dataType": "int64",
+            "sourceColumn": "ano",
+            "lineageTag": "7c5dad7a-12f4-5e6b-86ea-8c53e58dc094",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "dataCategory": "Years",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "sourceColumn": "mes",
+            "lineageTag": "c64432a4-024c-5508-81c9-0233e902d1bd",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true,
+            "dataCategory": "MonthOfYear",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "nome_mes",
+            "dataType": "string",
+            "sourceColumn": "nome_mes",
+            "lineageTag": "55efd999-17f6-5388-8c0e-5eda4b2b0330",
+            "summarizeBy": "none",
+            "sortByColumn": "mes",
+            "dataCategory": "Months",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "mes_abrev",
+            "dataType": "string",
+            "sourceColumn": "mes_abrev",
+            "lineageTag": "b3c1b3fb-6975-5325-8166-a7b257b02c0b",
+            "summarizeBy": "none",
+            "sortByColumn": "mes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ano_mes",
+            "dataType": "string",
+            "sourceColumn": "ano_mes",
+            "lineageTag": "7346bc36-c474-5d17-9a91-fd0d8eccfcb9",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "mes_inicio",
+            "dataType": "dateTime",
+            "sourceColumn": "mes_inicio",
+            "lineageTag": "99d39e36-5892-5c84-95d8-43541e782d66",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "trimestre",
+            "dataType": "string",
+            "sourceColumn": "trimestre",
+            "lineageTag": "f87fd885-83e9-5810-a982-74236c347fb9",
+            "summarizeBy": "none",
+            "dataCategory": "Quarters",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "semana_ano",
+            "dataType": "int64",
+            "sourceColumn": "semana_ano",
+            "lineageTag": "3893a0bd-daf9-512e-8549-c33063ca8637",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "dia_semana",
+            "dataType": "int64",
+            "sourceColumn": "dia_semana",
+            "lineageTag": "031fb481-ac86-53e4-900c-f78e9cf9da2d",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "nome_dia",
+            "dataType": "string",
+            "sourceColumn": "nome_dia",
+            "lineageTag": "f6d55675-37af-5c31-9ffc-98f2ea4262c5",
+            "summarizeBy": "none",
+            "sortByColumn": "dia_semana",
+            "dataCategory": "DayOfWeek",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "fim_de_semana",
+            "dataType": "string",
+            "sourceColumn": "fim_de_semana",
+            "lineageTag": "9ee0dbe9-cffb-58e0-8504-a35ce8abeb4e",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "feriado",
+            "dataType": "string",
+            "sourceColumn": "feriado",
+            "lineageTag": "9aaadd9d-e68b-5a31-a880-0d79aa860666",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_tempo",
+            "mode": "import",
+            "queryGroup": "02_Dimensoes",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// dim_tempo -- view dim_tempo da Etapa IV (= dCalendario da Etapa III)",
+                "// Calendario de 01/07 a 31/10/2026 (view dim_tempo = dCalendario). Marcada como tabela de datas.",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT data, ano, mes, nome_mes, mes_abrev, ano_mes, mes_inicio, trimestre,",
+                "                semana_ano, dia_semana, nome_dia, fim_de_semana, feriado",
+                "         FROM dim_tempo\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"data\", type date},",
+                "        {\"ano\", Int64.Type},",
+                "        {\"mes\", Int64.Type},",
+                "        {\"nome_mes\", type text},",
+                "        {\"mes_abrev\", type text},",
+                "        {\"ano_mes\", type text},",
+                "        {\"mes_inicio\", type date},",
+                "        {\"trimestre\", type text},",
+                "        {\"semana_ano\", Int64.Type},",
+                "        {\"dia_semana\", Int64.Type},",
+                "        {\"nome_dia\", type text},",
+                "        {\"fim_de_semana\", type text},",
+                "        {\"feriado\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendário",
+            "lineageTag": "da3bb672-e7d5-5d18-a745-7d0e97f25934",
+            "levels": [
+              {
+                "name": "ano",
+                "ordinal": 0,
+                "column": "ano",
+                "lineageTag": "3eaf3200-b61c-5fee-94cc-4886e9f332a2"
+              },
+              {
+                "name": "trimestre",
+                "ordinal": 1,
+                "column": "trimestre",
+                "lineageTag": "c72461f1-acf6-501c-97cc-1479a3248bb2"
+              },
+              {
+                "name": "nome_mes",
+                "ordinal": 2,
+                "column": "nome_mes",
+                "lineageTag": "c4f55104-ca66-51be-8d9f-d0ee1d430f09"
+              },
+              {
+                "name": "data",
+                "ordinal": 3,
+                "column": "data",
+                "lineageTag": "a6b1a27d-85a2-5a3e-b437-600ca8c29559"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "fato_vagas",
+        "description": "Grao: um anuncio de vaga (view fato_vagas = fVagas).",
+        "lineageTag": "7f27b5ef-a860-5f17-8186-fc93d3a96148",
+        "columns": [
+          {
+            "name": "id_vaga",
+            "dataType": "string",
+            "sourceColumn": "id_vaga",
+            "lineageTag": "90812284-72e1-5fee-ab5d-d5d4449e91bd",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data",
+            "dataType": "dateTime",
+            "sourceColumn": "data",
+            "lineageTag": "9106cb1b-2844-56b2-b867-5b9ecadb25a3",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_fonte",
+            "dataType": "string",
+            "sourceColumn": "cod_fonte",
+            "lineageTag": "311dff95-4efd-5497-824f-4f2f2c6a28a1",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_empresa",
+            "dataType": "string",
+            "sourceColumn": "cod_empresa",
+            "lineageTag": "355f7ce0-7f7c-505b-a7de-df162561a9f2",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_area",
+            "dataType": "string",
+            "sourceColumn": "cod_area",
+            "lineageTag": "4e6c631a-985c-54ce-a2a6-a633f2b8f49d",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "senioridade",
+            "dataType": "string",
+            "sourceColumn": "senioridade",
+            "lineageTag": "8e74bcf5-5a01-5663-98d9-6093ef71740c",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "modalidade",
+            "dataType": "string",
+            "sourceColumn": "modalidade",
+            "lineageTag": "b4d7d8ba-1638-53c1-bfd2-c7ffd8de6e2e",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "uf",
+            "dataType": "string",
+            "sourceColumn": "uf",
+            "lineageTag": "46358de8-ba47-5607-9952-38a82eaeb749",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cidade",
+            "dataType": "string",
+            "sourceColumn": "cidade",
+            "lineageTag": "56c0a31c-b159-5ce4-90dd-308c9bf80e9d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "titulo",
+            "dataType": "string",
+            "sourceColumn": "titulo",
+            "lineageTag": "de5952b5-54c7-56fc-b406-63a3833d6464",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "qtd_skills",
+            "dataType": "int64",
+            "sourceColumn": "qtd_skills",
+            "lineageTag": "82335515-690a-54d8-9867-d25cc834b558",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "chave_vaga",
+            "dataType": "string",
+            "sourceColumn": "chave_vaga",
+            "lineageTag": "99767164-90ad-5b41-9f5f-d18583c744b3",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "repostagem",
+            "dataType": "string",
+            "sourceColumn": "repostagem",
+            "lineageTag": "25ea6ba4-fc3f-5a7e-8a86-7dd869d5b120",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fato_vagas",
+            "mode": "import",
+            "queryGroup": "03_Fatos",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// fato_vagas -- view fato_vagas da Etapa IV (= fVagas da Etapa III)",
+                "// Grao: um anuncio de vaga (view fato_vagas = fVagas).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT id_vaga, data, cod_fonte, cod_empresa, cod_area, senioridade,",
+                "                modalidade, uf, cidade, titulo, qtd_skills, chave_vaga, repostagem",
+                "         FROM fato_vagas\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"id_vaga\", type text},",
+                "        {\"data\", type date},",
+                "        {\"cod_fonte\", type text},",
+                "        {\"cod_empresa\", type text},",
+                "        {\"cod_area\", type text},",
+                "        {\"senioridade\", type text},",
+                "        {\"modalidade\", type text},",
+                "        {\"uf\", type text},",
+                "        {\"cidade\", type text},",
+                "        {\"titulo\", type text},",
+                "        {\"qtd_skills\", Int64.Type},",
+                "        {\"chave_vaga\", type text},",
+                "        {\"repostagem\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "fato_vaga_tecnologia",
+        "description": "Grao: uma tecnologia pedida em um anuncio (view fato_vaga_tecnologia = fVagaTecnologia).",
+        "lineageTag": "dbc7d36e-f5eb-533b-9676-0c21f62bd38a",
+        "columns": [
+          {
+            "name": "id_vaga",
+            "dataType": "string",
+            "sourceColumn": "id_vaga",
+            "lineageTag": "42aa6889-ac3c-50c1-a594-d28e0984abb5",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_tecnologia",
+            "dataType": "string",
+            "sourceColumn": "cod_tecnologia",
+            "lineageTag": "cdde8797-9a9b-5d3d-b657-2e7c2a514a87",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data",
+            "dataType": "dateTime",
+            "sourceColumn": "data",
+            "lineageTag": "6c5c548e-5b99-54b7-9389-b06f2a1345c5",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_fonte",
+            "dataType": "string",
+            "sourceColumn": "cod_fonte",
+            "lineageTag": "13e93bf5-b08d-5df2-979d-40abe86d9119",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_area",
+            "dataType": "string",
+            "sourceColumn": "cod_area",
+            "lineageTag": "64c79245-895a-5f1d-b60b-95ec79fbafa1",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "senioridade",
+            "dataType": "string",
+            "sourceColumn": "senioridade",
+            "lineageTag": "cb59bbfe-08b2-5ed6-8e7e-aaa37c171289",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "modalidade",
+            "dataType": "string",
+            "sourceColumn": "modalidade",
+            "lineageTag": "3949d397-78db-5e13-8b30-09b5cedf9f5b",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "uf",
+            "dataType": "string",
+            "sourceColumn": "uf",
+            "lineageTag": "5b865454-b24d-5cde-8635-7234fdf0a893",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fato_vaga_tecnologia",
+            "mode": "import",
+            "queryGroup": "03_Fatos",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// fato_vaga_tecnologia -- view fato_vaga_tecnologia da Etapa IV (= fVagaTecnologia da Etapa III)",
+                "// Grao: uma tecnologia pedida em um anuncio (view fato_vaga_tecnologia = fVagaTecnologia).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT id_vaga, cod_tecnologia, data, cod_fonte, cod_area, senioridade,",
+                "                modalidade, uf",
+                "         FROM fato_vaga_tecnologia\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"id_vaga\", type text},",
+                "        {\"cod_tecnologia\", type text},",
+                "        {\"data\", type date},",
+                "        {\"cod_fonte\", type text},",
+                "        {\"cod_area\", type text},",
+                "        {\"senioridade\", type text},",
+                "        {\"modalidade\", type text},",
+                "        {\"uf\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "fato_pesquisa",
+        "description": "Grao: um profissional que respondeu a pesquisa salarial (view fato_pesquisa = fPesquisa).",
+        "lineageTag": "d00905d1-aaaf-50e3-bdf9-b0da66d57997",
+        "columns": [
+          {
+            "name": "id_resposta",
+            "dataType": "string",
+            "sourceColumn": "id_resposta",
+            "lineageTag": "168d5d37-d57f-57e7-af6b-354c27a2ce3a",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ano_pesquisa",
+            "dataType": "int64",
+            "sourceColumn": "ano_pesquisa",
+            "lineageTag": "0e2a4537-3577-580e-b9ec-9264cda36d2c",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data_resposta",
+            "dataType": "dateTime",
+            "sourceColumn": "data_resposta",
+            "lineageTag": "ab4ca46a-5214-5999-945d-eb1659fdce14",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "uf",
+            "dataType": "string",
+            "sourceColumn": "uf",
+            "lineageTag": "a3196711-aaa6-5e7b-ab23-d85240aa5a51",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_area",
+            "dataType": "string",
+            "sourceColumn": "cod_area",
+            "lineageTag": "06b4c28d-cb09-501e-b5c8-e601eaa059ed",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cargo_pesquisa",
+            "dataType": "string",
+            "sourceColumn": "cargo_pesquisa",
+            "lineageTag": "b51e75f3-47a4-5ed3-b1cd-6ef07a649388",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "senioridade",
+            "dataType": "string",
+            "sourceColumn": "senioridade",
+            "lineageTag": "eb4328c0-94ce-50b6-b9df-aa1aaf053ec8",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "modalidade",
+            "dataType": "string",
+            "sourceColumn": "modalidade",
+            "lineageTag": "1ee00a26-5930-551a-be03-5d9a1f12b652",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "faixa_salarial",
+            "dataType": "string",
+            "sourceColumn": "faixa_salarial",
+            "lineageTag": "d6de14b0-2505-504d-b051-19444f2b926c",
+            "summarizeBy": "none",
+            "sortByColumn": "ordem_faixa",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "salario_estimado",
+            "dataType": "decimal",
+            "sourceColumn": "salario_estimado",
+            "lineageTag": "cbcd94a2-7b34-5ebb-b303-ec3e164d89d7",
+            "summarizeBy": "none",
+            "formatString": "\"R$\" #,0.00",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ordem_faixa",
+            "dataType": "int64",
+            "sourceColumn": "ordem_faixa",
+            "lineageTag": "9f5f1fb5-46b1-50c0-b05c-da930db27727",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "usa_sql",
+            "dataType": "int64",
+            "sourceColumn": "usa_sql",
+            "lineageTag": "8d02f6c2-1808-5100-98bc-cc3d43a1915a",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "usa_python",
+            "dataType": "int64",
+            "sourceColumn": "usa_python",
+            "lineageTag": "ddfcd694-7ae9-5787-b917-7f229c987da0",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "usa_r",
+            "dataType": "int64",
+            "sourceColumn": "usa_r",
+            "lineageTag": "c73327a2-1878-59d8-8a2c-2f5c87cde5fe",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fato_pesquisa",
+            "mode": "import",
+            "queryGroup": "03_Fatos",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// fato_pesquisa -- view fato_pesquisa da Etapa IV (= fPesquisa da Etapa III)",
+                "// Grao: um profissional que respondeu a pesquisa salarial (view fato_pesquisa = fPesquisa).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT id_resposta, ano_pesquisa, data_resposta, uf, cod_area, cargo_pesquisa,",
+                "                senioridade, modalidade, faixa_salarial, salario_estimado, ordem_faixa,",
+                "                usa_sql, usa_python, usa_r",
+                "         FROM fato_pesquisa\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"id_resposta\", type text},",
+                "        {\"ano_pesquisa\", Int64.Type},",
+                "        {\"data_resposta\", type date},",
+                "        {\"uf\", type text},",
+                "        {\"cod_area\", type text},",
+                "        {\"cargo_pesquisa\", type text},",
+                "        {\"senioridade\", type text},",
+                "        {\"modalidade\", type text},",
+                "        {\"faixa_salarial\", type text},",
+                "        {\"salario_estimado\", Currency.Type},",
+                "        {\"ordem_faixa\", Int64.Type},",
+                "        {\"usa_sql\", Int64.Type},",
+                "        {\"usa_python\", Int64.Type},",
+                "        {\"usa_r\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "fato_vaga_global",
+        "description": "Grao: uma vaga remota internacional (API Remotive; dados SIMULADOS -- etapa de APIs descontinuada).",
+        "lineageTag": "e0a76da8-e771-5b9a-aa3a-859d84f31fe8",
+        "columns": [
+          {
+            "name": "id_vaga_global",
+            "dataType": "string",
+            "sourceColumn": "id_vaga_global",
+            "lineageTag": "7e8172f6-59bb-58a2-b4c5-201715d40c15",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "fonte_api",
+            "dataType": "string",
+            "sourceColumn": "fonte_api",
+            "lineageTag": "a87e63f1-2ad8-50a2-86e1-25cce80993ad",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data",
+            "dataType": "dateTime",
+            "sourceColumn": "data",
+            "lineageTag": "7e9e7416-f2e0-57ab-af47-61d472c40e61",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data_coleta",
+            "dataType": "dateTime",
+            "sourceColumn": "data_coleta",
+            "lineageTag": "83b7100a-1716-54cf-b5a5-2422e9a9ea8a",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "titulo",
+            "dataType": "string",
+            "sourceColumn": "titulo",
+            "lineageTag": "5cf3ea75-8bdc-5083-91d4-6961c4cd5528",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "empresa",
+            "dataType": "string",
+            "sourceColumn": "empresa",
+            "lineageTag": "ba44c1ea-b8c1-5461-9d86-6cda4a55a67d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "categoria",
+            "dataType": "string",
+            "sourceColumn": "categoria",
+            "lineageTag": "edf32a31-a9d6-533b-8a0d-afefb84f8aaf",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "tipo_contrato",
+            "dataType": "string",
+            "sourceColumn": "tipo_contrato",
+            "lineageTag": "a61c8d34-f35e-5bab-af0a-3185addfdb66",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "local_candidato",
+            "dataType": "string",
+            "sourceColumn": "local_candidato",
+            "lineageTag": "c87ac95c-4260-508c-bd2b-ca798597d2e3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "qtd_skills",
+            "dataType": "int64",
+            "sourceColumn": "qtd_skills",
+            "lineageTag": "76bef8db-e522-5bec-9d43-32e5c1bda0a5",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fato_vaga_global",
+            "mode": "import",
+            "queryGroup": "03_Fatos",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// fato_vaga_global -- view fato_vaga_global da Etapa IV (novo: fator externo)",
+                "// Grao: uma vaga remota internacional (API Remotive; dados SIMULADOS -- etapa de APIs descontinuada).",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT id_vaga_global, fonte_api, data, data_coleta, titulo, empresa,",
+                "                categoria, tipo_contrato, local_candidato, qtd_skills",
+                "         FROM fato_vaga_global\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"id_vaga_global\", type text},",
+                "        {\"fonte_api\", type text},",
+                "        {\"data\", type date},",
+                "        {\"data_coleta\", type date},",
+                "        {\"titulo\", type text},",
+                "        {\"empresa\", type text},",
+                "        {\"categoria\", type text},",
+                "        {\"tipo_contrato\", type text},",
+                "        {\"local_candidato\", type text},",
+                "        {\"qtd_skills\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "fato_vaga_global_tecnologia",
+        "description": "Grao: uma tecnologia pedida em uma vaga remota internacional.",
+        "lineageTag": "18dace80-ad7a-5cc1-82b3-6401fdec270f",
+        "columns": [
+          {
+            "name": "id_vaga_global",
+            "dataType": "string",
+            "sourceColumn": "id_vaga_global",
+            "lineageTag": "2fe0613b-0e3d-5085-91d0-21d7aac40aae",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "cod_tecnologia",
+            "dataType": "string",
+            "sourceColumn": "cod_tecnologia",
+            "lineageTag": "bda29b2f-b279-5d23-acb4-0eccb0b09c1e",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "fonte_api",
+            "dataType": "string",
+            "sourceColumn": "fonte_api",
+            "lineageTag": "9b8037f9-4f80-507c-ab9e-1a0ac8da82d7",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "data",
+            "dataType": "dateTime",
+            "sourceColumn": "data",
+            "lineageTag": "f7bc2f0c-bbfb-516a-a0a0-5c80e11d5fc8",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "categoria",
+            "dataType": "string",
+            "sourceColumn": "categoria",
+            "lineageTag": "21fc65c6-0ca2-51bf-9715-a3ed2caa9965",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fato_vaga_global_tecnologia",
+            "mode": "import",
+            "queryGroup": "03_Fatos",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// fato_vaga_global_tecnologia -- view fato_vaga_global_tecnologia da Etapa IV (novo: fator externo)",
+                "// Grao: uma tecnologia pedida em uma vaga remota internacional.",
+                "let",
+                "    Fonte = Odbc.Query(pConexaoODBC,",
+                "        \"SELECT id_vaga_global, cod_tecnologia, fonte_api, data, categoria",
+                "         FROM fato_vaga_global_tecnologia\"),",
+                "    Tipos = Table.TransformColumnTypes(Fonte, {",
+                "        {\"id_vaga_global\", type text},",
+                "        {\"cod_tecnologia\", type text},",
+                "        {\"fonte_api\", type text},",
+                "        {\"data\", type date},",
+                "        {\"categoria\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a7856d8c-3724-54e5-b06d-2afc1fdb9e75",
+        "fromTable": "fato_vagas",
+        "fromColumn": "cod_fonte",
+        "toTable": "dim_fonte",
+        "toColumn": "cod_fonte"
+      },
+      {
+        "name": "0dff7243-4c61-55bd-a01a-a8278435a113",
+        "fromTable": "fato_vagas",
+        "fromColumn": "cod_empresa",
+        "toTable": "dim_empresa",
+        "toColumn": "cod_empresa"
+      },
+      {
+        "name": "d1f71869-7467-5afc-bb1a-5982ddabf33d",
+        "fromTable": "fato_vagas",
+        "fromColumn": "cod_area",
+        "toTable": "dim_area",
+        "toColumn": "cod_area"
+      },
+      {
+        "name": "e711a2d8-9eff-586b-acbf-8f9d19a0cb8f",
+        "fromTable": "fato_vagas",
+        "fromColumn": "senioridade",
+        "toTable": "dim_senioridade",
+        "toColumn": "senioridade"
+      },
+      {
+        "name": "88e76f9d-0c7c-53ed-88e5-f9e08d8b7425",
+        "fromTable": "fato_vagas",
+        "fromColumn": "modalidade",
+        "toTable": "dim_modalidade",
+        "toColumn": "modalidade"
+      },
+      {
+        "name": "a71606a6-7729-5f4d-9d7e-e2979d878b70",
+        "fromTable": "fato_vagas",
+        "fromColumn": "uf",
+        "toTable": "dim_uf",
+        "toColumn": "uf"
+      },
+      {
+        "name": "70703f81-d390-5ed8-bacd-f37cb6368890",
+        "fromTable": "fato_vagas",
+        "fromColumn": "data",
+        "toTable": "dim_tempo",
+        "toColumn": "data"
+      },
+      {
+        "name": "610347b4-6672-590a-a8c9-5f8e057e3301",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "cod_tecnologia",
+        "toTable": "dim_tecnologia",
+        "toColumn": "cod_tecnologia"
+      },
+      {
+        "name": "abf313f2-2283-5729-8be9-3f7c6a3225a9",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "cod_fonte",
+        "toTable": "dim_fonte",
+        "toColumn": "cod_fonte"
+      },
+      {
+        "name": "447e8583-89e4-5403-8e3f-05ac3c49d249",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "cod_area",
+        "toTable": "dim_area",
+        "toColumn": "cod_area"
+      },
+      {
+        "name": "b58aba51-9587-562b-9f32-74a51945cb73",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "senioridade",
+        "toTable": "dim_senioridade",
+        "toColumn": "senioridade"
+      },
+      {
+        "name": "7a9e81ed-5f25-5e2d-b1fd-9ff13f345bea",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "modalidade",
+        "toTable": "dim_modalidade",
+        "toColumn": "modalidade"
+      },
+      {
+        "name": "0de916ad-3c7e-54ff-9169-75d6a9e0ab20",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "uf",
+        "toTable": "dim_uf",
+        "toColumn": "uf"
+      },
+      {
+        "name": "2055d10e-a459-581d-b403-cb1c69eaac01",
+        "fromTable": "fato_vaga_tecnologia",
+        "fromColumn": "data",
+        "toTable": "dim_tempo",
+        "toColumn": "data"
+      },
+      {
+        "name": "015c82c1-4a50-54cb-a6fe-90bb28c8fef4",
+        "fromTable": "fato_pesquisa",
+        "fromColumn": "cod_area",
+        "toTable": "dim_area",
+        "toColumn": "cod_area"
+      },
+      {
+        "name": "a5b536e0-d1dc-59aa-890d-b30afb809d23",
+        "fromTable": "fato_pesquisa",
+        "fromColumn": "senioridade",
+        "toTable": "dim_senioridade",
+        "toColumn": "senioridade"
+      },
+      {
+        "name": "bec863a2-c7cb-5d23-960e-52bcdda6e576",
+        "fromTable": "fato_pesquisa",
+        "fromColumn": "modalidade",
+        "toTable": "dim_modalidade",
+        "toColumn": "modalidade"
+      },
+      {
+        "name": "f9dfa42a-f734-5be7-9232-55b0b57cfae6",
+        "fromTable": "fato_pesquisa",
+        "fromColumn": "uf",
+        "toTable": "dim_uf",
+        "toColumn": "uf"
+      },
+      {
+        "name": "c957b17a-ac3d-54ff-a19f-f4e8a32714f8",
+        "fromTable": "fato_vaga_global_tecnologia",
+        "fromColumn": "cod_tecnologia",
+        "toTable": "dim_tecnologia",
+        "toColumn": "cod_tecnologia"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "pConexaoODBC",
+        "kind": "m",
+        "expression": [
+          "// pConexaoODBC -- unica linha do arquivo que diz ONDE estao os dados.",
+          "// Com DSN: \"dsn=techjobs\"",
+          "// Sem DSN: \"Driver={SQLite3 ODBC Driver};Database=C:\\caminho\\05-sql\\techjobs.db;\"",
+          "\"dsn=techjobs\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+        ],
+        "queryGroup": "01_Parametros",
+        "lineageTag": "3a175869-372b-5197-abe9-9096e5817ffe",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "tst_Conexao",
+        "kind": "m",
+        "expression": [
+          "// tst_Conexao -- diagnostico da conexao (nao carregar no modelo)",
+          "// Mostra a versao do SQLite e quantas linhas cada view devolve.",
+          "let",
+          "    Fonte = Odbc.Query(pConexaoODBC,",
+          "        \"SELECT sqlite_version() AS versao,",
+          "        (SELECT COUNT(*) FROM dim_fonte) AS dim_fonte,",
+          "        (SELECT COUNT(*) FROM dim_empresa) AS dim_empresa,",
+          "        (SELECT COUNT(*) FROM dim_area) AS dim_area,",
+          "        (SELECT COUNT(*) FROM dim_senioridade) AS dim_senioridade,",
+          "        (SELECT COUNT(*) FROM dim_modalidade) AS dim_modalidade,",
+          "        (SELECT COUNT(*) FROM dim_uf) AS dim_uf,",
+          "        (SELECT COUNT(*) FROM dim_tecnologia) AS dim_tecnologia,",
+          "        (SELECT COUNT(*) FROM dim_tempo) AS dim_tempo,",
+          "        (SELECT COUNT(*) FROM fato_vagas) AS fato_vagas,",
+          "        (SELECT COUNT(*) FROM fato_vaga_tecnologia) AS fato_vaga_tecnologia,",
+          "        (SELECT COUNT(*) FROM fato_pesquisa) AS fato_pesquisa,",
+          "        (SELECT COUNT(*) FROM fato_vaga_global) AS fato_vaga_global,",
+          "        (SELECT COUNT(*) FROM fato_vaga_global_tecnologia) AS fato_vaga_global_tecnologia\")",
+          "in",
+          "    Fonte"
+        ],
+        "queryGroup": "99_Diagnostico",
+        "lineageTag": "393af8d4-94b9-559c-b94a-e5b4be9d6de4",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      }
+    ],
+    "queryGroups": [
+      {
+        "folder": "01_Parametros",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "02_Dimensoes",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "folder": "03_Fatos",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "folder": "99_Diagnostico",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "3"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"pConexaoODBC\", \"tst_Conexao\", \"_Medidas\", \"dim_fonte\", \"dim_empresa\", \"dim_area\", \"dim_senioridade\", \"dim_modalidade\", \"dim_uf\", \"dim_tecnologia\", \"dim_tempo\", \"fato_vagas\", \"fato_vaga_tecnologia\", \"fato_pesquisa\", \"fato_vaga_global\", \"fato_vaga_global_tecnologia\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ]
+  }
+}
