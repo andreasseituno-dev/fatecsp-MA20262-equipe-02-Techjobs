@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_visao_executiva",
+    "p2_tecnologias_mix",
+    "p3_remoto_global",
+    "p4_detalhe_area",
+    "dica_area",
+    "p6_conferencia"
+  ],
+  "activePageName": "p1_visao_executiva"
+}

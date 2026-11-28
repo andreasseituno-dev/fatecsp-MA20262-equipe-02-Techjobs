@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_v4_kpis",
+  "position": {
+    "x": 16,
+    "y": 104,
+    "z": 6000,
+    "height": 76,
+    "width": 860,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Remoto (Vagas)"
+                }
+              },
+              "queryRef": "_Medidas.% Remoto (Vagas)",
+              "nativeQueryRef": "% Remoto (Vagas)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Remoto (Profissionais)"
+                }
+              },
+              "queryRef": "_Medidas.% Remoto (Profissionais)",
+              "nativeQueryRef": "% Remoto (Profissionais)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gap Remoto (p.p.)"
+                }
+              },
+              "queryRef": "_Medidas.Gap Remoto (p.p.)",
+              "nativeQueryRef": "Gap Remoto (p.p.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Vagas Globais"
+                }
+              },
+              "queryRef": "_Medidas.Vagas Globais",
+              "nativeQueryRef": "Vagas Globais"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'O trabalho remoto anunciado acompanha a realidade dos profissionais?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

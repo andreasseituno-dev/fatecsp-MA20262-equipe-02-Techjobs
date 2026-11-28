@@ -1,0 +1,20 @@
+﻿indicador;staging;banco;diferenca
+Anúncios de vagas;9564;9564;0
+Vagas distintas (Chave_Vaga);8278;8278;0
+Repostagens (recalculadas na view);1242;1242;0
+Ligações vaga x tecnologia;62796;62796;0
+Soma de Qtd_Skills (recalculada na view);62796;62796;0
+Anúncios com pelo menos uma tecnologia;8981;8981;0
+Respostas da pesquisa;8087;8087;0
+Soma do salário estimado (R$);101118500;101118500;0
+Empresas;4652;4652;0
+Anúncios coletados (soma por empresa);11049;11049;0
+Fontes;10;10;0
+Áreas;18;18;0
+Senioridades;8;8;0
+Modalidades;4;4;0
+UFs;30;30;0
+Tecnologias;328;328;0
+Faixas salariais distintas;13;13;0
+Cargos da pesquisa distintos;20;20;0
+Dias no calendário (01/07 a 31/10/2026);123;123;0

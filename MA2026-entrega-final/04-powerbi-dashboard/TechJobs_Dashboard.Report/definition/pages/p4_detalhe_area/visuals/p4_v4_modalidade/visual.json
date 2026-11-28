@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4_v4_modalidade",
+  "position": {
+    "x": 648,
+    "y": 424,
+    "z": 4000,
+    "height": 284,
+    "width": 616,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_modalidade"
+                    }
+                  },
+                  "Property": "modalidade"
+                }
+              },
+              "queryRef": "dim_modalidade.modalidade",
+              "nativeQueryRef": "modalidade",
+              "displayName": "Modalidade"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios",
+              "nativeQueryRef": "Anúncios"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% do Total de Modalidades"
+                }
+              },
+              "queryRef": "_Medidas.% do Total de Modalidades",
+              "nativeQueryRef": "% do Total de Modalidades",
+              "displayName": "% dos anúncios"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Como as vagas desta área se dividem por modalidade?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

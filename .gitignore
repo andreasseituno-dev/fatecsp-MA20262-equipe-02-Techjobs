@@ -1,0 +1,11 @@
+# Arquivos temporarios do Office / SQLite / Python
+~$*
+*.db-journal
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+
+# Power BI Desktop (projeto .pbip): configuracoes locais e cache do modelo
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

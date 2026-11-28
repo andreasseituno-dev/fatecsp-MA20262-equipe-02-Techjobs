@@ -1,0 +1,16 @@
+﻿cod_tecnologia;tecnologia;tipo;vagas_locais;pct_local;vagas_globais;pct_global;gap_pp
+T012;Python;Linguagem de programação;1206;13,4;10;41,7;28,2
+T003;Inglês;Idiomas;1801;20,1;8;33,3;13,3
+T006;SQL;Linguagem de programação;1766;19,7;7;29,2;9,5
+T010;Git;Cloud & DevOps;1316;14,7;6;25;10,3
+T039;AWS;Cloud & DevOps;505;5,6;6;25;19,4
+T051;Docker;Cloud & DevOps;377;4,2;6;25;20,8
+T056;PostgreSQL;Banco de dados;333;3,7;5;20,8;17,1
+T101;Kubernetes;Cloud & DevOps;155;1,7;5;20,8;19,1
+T015;JavaScript;Linguagem de programação;952;10,6;4;16,7;6,1
+T016;Linux;Infraestrutura & redes;892;9,9;4;16,7;6,7
+T053;TypeScript;Linguagem de programação;357;4;3;12,5;8,5
+T127;Terraform;Cloud & DevOps;82;0,9;3;12,5;11,6
+T013;Excel;Produtividade & office;1216;13,5;2;8,3;-5,2
+T038;Azure;Cloud & DevOps;519;5,8;2;8,3;2,6
+T047;React;Framework / Biblioteca;396;4,4;2;8,3;3,9

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p6_v3_k5",
+  "position": {
+    "x": 788,
+    "y": 358,
+    "z": 2000,
+    "height": 350,
+    "width": 476,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios",
+              "nativeQueryRef": "Anúncios"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Vagas Distintas"
+                }
+              },
+              "queryRef": "_Medidas.Vagas Distintas",
+              "nativeQueryRef": "Vagas Distintas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Repostagem"
+                }
+              },
+              "queryRef": "_Medidas.% Repostagem",
+              "nativeQueryRef": "% Repostagem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Empresas Anunciantes"
+                }
+              },
+              "queryRef": "_Medidas.Empresas Anunciantes",
+              "nativeQueryRef": "Empresas Anunciantes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Remoto (Vagas)"
+                }
+              },
+              "queryRef": "_Medidas.% Remoto (Vagas)",
+              "nativeQueryRef": "% Remoto (Vagas)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Modalidade Informada"
+                }
+              },
+              "queryRef": "_Medidas.% Modalidade Informada",
+              "nativeQueryRef": "% Modalidade Informada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios com Skills"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios com Skills",
+              "nativeQueryRef": "Anúncios com Skills"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Menções de Tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Menções de Tecnologia",
+              "nativeQueryRef": "Menções de Tecnologia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Skills por Vaga"
+                }
+              },
+              "queryRef": "_Medidas.Skills por Vaga",
+              "nativeQueryRef": "Skills por Vaga"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Vagas Pedem Python"
+                }
+              },
+              "queryRef": "_Medidas.% Vagas Pedem Python",
+              "nativeQueryRef": "% Vagas Pedem Python"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Vagas Pedem SQL"
+                }
+              },
+              "queryRef": "_Medidas.% Vagas Pedem SQL",
+              "nativeQueryRef": "% Vagas Pedem SQL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Respondentes"
+                }
+              },
+              "queryRef": "_Medidas.Respondentes",
+              "nativeQueryRef": "Respondentes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Salário Médio (Pesquisa)"
+                }
+              },
+              "queryRef": "_Medidas.Salário Médio (Pesquisa)",
+              "nativeQueryRef": "Salário Médio (Pesquisa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Salário Mediano (Pesquisa)"
+                }
+              },
+              "queryRef": "_Medidas.Salário Mediano (Pesquisa)",
+              "nativeQueryRef": "Salário Mediano (Pesquisa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Salário Júnior (Pesquisa)"
+                }
+              },
+              "queryRef": "_Medidas.Salário Júnior (Pesquisa)",
+              "nativeQueryRef": "Salário Júnior (Pesquisa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Variação Salarial 2024-2025 %"
+                }
+              },
+              "queryRef": "_Medidas.Variação Salarial 2024-2025 %",
+              "nativeQueryRef": "Variação Salarial 2024-2025 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Remoto (Profissionais)"
+                }
+              },
+              "queryRef": "_Medidas.% Remoto (Profissionais)",
+              "nativeQueryRef": "% Remoto (Profissionais)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Gap Remoto (p.p.)"
+                }
+              },
+              "queryRef": "_Medidas.Gap Remoto (p.p.)",
+              "nativeQueryRef": "Gap Remoto (p.p.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Usa Python (Profissionais)"
+                }
+              },
+              "queryRef": "_Medidas.% Usa Python (Profissionais)",
+              "nativeQueryRef": "% Usa Python (Profissionais)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Usa SQL (Profissionais)"
+                }
+              },
+              "queryRef": "_Medidas.% Usa SQL (Profissionais)",
+              "nativeQueryRef": "% Usa SQL (Profissionais)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Os KPIs batem com a K5 da Etapa IV (Gabarito da Etapa III)?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2_v5_kpis",
+  "position": {
+    "x": 16,
+    "y": 56,
+    "z": 5000,
+    "height": 112,
+    "width": 860,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Vagas Pedem Python"
+                }
+              },
+              "queryRef": "_Medidas.% Vagas Pedem Python",
+              "nativeQueryRef": "% Vagas Pedem Python"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Vagas Pedem SQL"
+                }
+              },
+              "queryRef": "_Medidas.% Vagas Pedem SQL",
+              "nativeQueryRef": "% Vagas Pedem SQL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Skills por Vaga"
+                }
+              },
+              "queryRef": "_Medidas.Skills por Vaga",
+              "nativeQueryRef": "Skills por Vaga"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios com Skills"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios com Skills",
+              "nativeQueryRef": "Anúncios com Skills"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quanto as vagas pedem das linguagens-base do mercado?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

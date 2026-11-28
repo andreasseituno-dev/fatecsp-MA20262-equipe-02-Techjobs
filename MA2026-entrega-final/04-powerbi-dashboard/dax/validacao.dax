@@ -1,0 +1,195 @@
+// =============================================================
+// validacao.dax -- TechJobs Insight -- Etapa V (Power BI)
+// Execute UMA consulta por vez na Exibicao de Consulta DAX
+// (selecione o bloco e use Executar ou F5).
+// Cada consulta e a "traducao" de uma consulta SQL da Etapa IV; os
+// resultados esperados estao em evidencias/validacao_esperada.md
+// (gerados de 05-sql/techjobs.db por scripts/gerar_esperado.py).
+// Nomes das colunas de resultado em minusculas, sem acento, para nao
+// confundir com as medidas ([Anúncios] x [anuncios]).
+// =============================================================
+
+// V-K4) Batimento por fonte (= K4 da Etapa IV)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_fonte[cod_fonte],
+    dim_fonte[fonte],
+    "anuncios", [Anúncios],
+    "vagas_distintas", [Vagas Distintas],
+    "empresas", [Empresas Anunciantes],
+    "anuncios_com_skills", [Anúncios com Skills],
+    "mencoes", [Menções de Tecnologia]
+)
+ORDER BY dim_fonte[cod_fonte]
+
+// V-K5) KPIs da rede (= K5 da Etapa IV = Gabarito da Etapa III); razoes com 6 casas
+EVALUATE
+ROW (
+    "anuncios", [Anúncios],
+    "vagas_distintas", [Vagas Distintas],
+    "empresas_anunciantes", [Empresas Anunciantes],
+    "pct_repostagem", ROUND ( [% Repostagem], 6 ),
+    "anuncios_remotos", [Anúncios Remotos],
+    "anuncios_com_modalidade", [Anúncios com Modalidade],
+    "pct_remoto_vagas", ROUND ( [% Remoto (Vagas)], 6 ),
+    "pct_modalidade_informada", ROUND ( [% Modalidade Informada], 6 ),
+    "anuncios_com_skills", [Anúncios com Skills],
+    "mencoes_de_tecnologia", [Menções de Tecnologia],
+    "skills_por_vaga", ROUND ( [Skills por Vaga], 6 ),
+    "pct_vagas_pedem_python", ROUND ( [% Vagas Pedem Python], 6 ),
+    "pct_vagas_pedem_sql", ROUND ( [% Vagas Pedem SQL], 6 ),
+    "n_respondentes", [Respondentes],
+    "salario_medio", ROUND ( [Salário Médio (Pesquisa)], 2 ),
+    "salario_mediano", [Salário Mediano (Pesquisa)],
+    "salario_junior", ROUND ( [Salário Júnior (Pesquisa)], 2 ),
+    "variacao_salarial", ROUND ( [Variação Salarial 2024-2025 %], 6 ),
+    "pct_remoto_profissionais", ROUND ( [% Remoto (Profissionais)], 6 ),
+    "gap_remoto", ROUND ( [Gap Remoto (p.p.)], 6 ),
+    "pct_usa_python", ROUND ( [% Usa Python (Profissionais)], 6 ),
+    "pct_usa_sql", ROUND ( [% Usa SQL (Profissionais)], 6 )
+)
+
+// V-C1) Ranking das 10 tecnologias mais pedidas (= C1); desempate pelo codigo, como no SQL
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        dim_tecnologia[cod_tecnologia],
+        dim_tecnologia[tecnologia],
+        dim_tecnologia[tipo],
+        "mencoes", [Menções de Tecnologia],
+        "pct_vagas_que_pedem", ROUND ( 100 * [% Vagas que Pedem], 1 )
+    ),
+    [mencoes], DESC,
+    dim_tecnologia[cod_tecnologia], ASC
+)
+ORDER BY [mencoes] DESC, dim_tecnologia[cod_tecnologia]
+
+// V-TOP10) A medida do visual Top 10 (pagina Tecnologias & Mix) traz as mesmas
+// 10 tecnologias da C1, na mesma ordem (ranking DENSE; sem empates no top 10).
+// Agrupa so por dim_tecnologia[tecnologia], como o eixo do visual: com o codigo
+// tambem no agrupamento, o ranking veria uma tecnologia por vez (todas em 1o).
+EVALUATE
+FILTER (
+    SUMMARIZECOLUMNS (
+        dim_tecnologia[tecnologia],
+        "ranking", [Ranking Tecnologia],
+        "pct_vagas_que_pedem",
+            VAR p = [% Vagas que Pedem (Top 10)]
+            RETURN IF ( NOT ISBLANK ( p ), ROUND ( 100 * p, 1 ) )
+    ),
+    NOT ISBLANK ( [pct_vagas_que_pedem] )
+)
+ORDER BY [ranking]
+
+// V-C2) Anuncios por fonte e mes, com a fatia da fonte no mes (= C2)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_fonte[cod_fonte],
+    dim_fonte[fonte],
+    dim_tempo[ano_mes],
+    "anuncios", [Anúncios],
+    "pct_do_mes", ROUND ( 100 * DIVIDE ( [Anúncios], CALCULATE ( [Anúncios], ALL ( dim_fonte ) ) ), 1 )
+)
+ORDER BY dim_fonte[cod_fonte], dim_tempo[ano_mes]
+
+// V-C3) Salario medio por senioridade e edicao, ao lado da oferta de vagas (= C3)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_senioridade[senioridade],
+    dim_senioridade[ordem],
+    "anuncios_vagas", [Anúncios] + 0,
+    "n_respondentes", [Respondentes] + 0,
+    "salario_medio_2024",
+        VAR s = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2024 )
+        RETURN IF ( NOT ISBLANK ( s ), ROUND ( s, 2 ) ),
+    "salario_medio_2025",
+        VAR s = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2025 )
+        RETURN IF ( NOT ISBLANK ( s ), ROUND ( s, 2 ) ),
+    "salario_medio",
+        VAR s = [Salário Médio (Pesquisa)]
+        RETURN IF ( NOT ISBLANK ( s ), ROUND ( s, 2 ) )
+)
+ORDER BY dim_senioridade[ordem]
+
+// V-C4) % das vagas locais x % das vagas remotas internacionais que pedem cada
+// tecnologia (= C4). ATENCAO: vagas globais SIMULADAS ate a etapa de APIs.
+EVALUATE
+TOPN (
+    15,
+    FILTER (
+        SUMMARIZECOLUMNS (
+            dim_tecnologia[cod_tecnologia],
+            dim_tecnologia[tecnologia],
+            dim_tecnologia[tipo],
+            "vagas_locais", [Anúncios com Skills] + 0,
+            "pct_local", ROUND ( 100 * ( [% Vagas que Pedem] + 0 ), 1 ),
+            "vagas_globais", [Vagas Globais com Skills],
+            "pct_global", ROUND ( 100 * [% Vagas Globais que Pedem], 1 ),
+            "gap_pp", ROUND ( 100 * [Gap Global (p.p.)], 1 )
+        ),
+        NOT ISBLANK ( [vagas_globais] )
+    ),
+    [pct_global], DESC,
+    [vagas_locais], DESC,
+    dim_tecnologia[cod_tecnologia], ASC
+)
+ORDER BY [pct_global] DESC, [vagas_locais] DESC, dim_tecnologia[cod_tecnologia]
+
+// V-C5) Areas e meses com oferta abaixo de 50% da media mensal da area,
+// inclusive meses sem anuncio (= C5). "+ 0" faz o mes vazio entrar como 0.
+EVALUATE
+FILTER (
+    SUMMARIZECOLUMNS (
+        dim_area[cod_area],
+        dim_area[area],
+        dim_tempo[ano_mes],
+        "anuncios", [Anúncios] + 0,
+        "media_mensal_area", ROUND ( [Média Mensal da Área], 1 ),
+        "pct_da_media", ROUND ( 100 * [% da Média Mensal], 1 )
+    ),
+    [anuncios] < 0.5 * [Média Mensal da Área]
+)
+ORDER BY dim_area[cod_area], dim_tempo[ano_mes]
+
+// V-C6) % remoto nas vagas x % remoto dos profissionais, por area (= C6)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_area[cod_area],
+    dim_area[area],
+    "anuncios", [Anúncios],
+    "pct_remoto_vagas", ROUND ( 100 * [% Remoto (Vagas)], 1 ),
+    "n_respondentes", [Respondentes] + 0,
+    "pct_remoto_profissionais",
+        VAR p = [% Remoto (Profissionais)]
+        RETURN IF ( NOT ISBLANK ( p ), ROUND ( 100 * p, 1 ) ),
+    "gap_remoto_pp",
+        VAR g = [Gap Remoto (p.p.)]
+        RETURN IF ( NOT ISBLANK ( g ), ROUND ( 100 * g, 1 ) )
+)
+ORDER BY [anuncios] DESC, dim_area[cod_area]
+
+// V-CONF) Medidas de conferencia (todas 0, exceto as contagens de linhas)
+EVALUATE
+ROW (
+    "linhas_vagas", [Conf Linhas fato_vagas],
+    "linhas_ponte", [Conf Linhas fato_vaga_tecnologia],
+    "linhas_pesquisa", [Conf Linhas fato_pesquisa],
+    "linhas_global", [Conf Linhas fato_vaga_global],
+    "vagas_sem_fonte", [Conf Vagas sem Fonte],
+    "vagas_sem_empresa", [Conf Vagas sem Empresa],
+    "vagas_sem_area", [Conf Vagas sem Área],
+    "vagas_sem_senioridade", [Conf Vagas sem Senioridade],
+    "vagas_sem_modalidade", [Conf Vagas sem Modalidade],
+    "vagas_sem_uf", [Conf Vagas sem UF],
+    "vagas_sem_data", [Conf Vagas sem Data],
+    "ponte_sem_tecnologia", [Conf Ponte sem Tecnologia],
+    "ponte_sem_data", [Conf Ponte sem Data],
+    "pesquisa_sem_area", [Conf Pesquisa sem Área],
+    "pesquisa_sem_senioridade", [Conf Pesquisa sem Senioridade],
+    "pesquisa_sem_modalidade", [Conf Pesquisa sem Modalidade],
+    "pesquisa_sem_uf", [Conf Pesquisa sem UF],
+    "global_sem_tecnologia", [Conf Global sem Tecnologia],
+    "pk_duplicada", [Conf PK Duplicada],
+    "dif_skills", [Conf Dif Skills]
+)

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TechJobs_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b779932a-ae7a-5ead-816d-14f0553b1547"
+  }
+}

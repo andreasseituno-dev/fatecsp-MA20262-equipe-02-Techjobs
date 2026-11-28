@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2_v3_treemap",
+  "position": {
+    "x": 428,
+    "y": 180,
+    "z": 7000,
+    "height": 264,
+    "width": 420,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tecnologia"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "dim_tecnologia.tipo",
+              "nativeQueryRef": "tipo",
+              "displayName": "Categoria técnica"
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tecnologia"
+                    }
+                  },
+                  "Property": "tecnologia"
+                }
+              },
+              "queryRef": "dim_tecnologia.tecnologia",
+              "nativeQueryRef": "tecnologia",
+              "displayName": "Tecnologia"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Menções de Tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Menções de Tecnologia",
+              "nativeQueryRef": "Menções de Tecnologia"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qual o peso de cada categoria técnica nas menções?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

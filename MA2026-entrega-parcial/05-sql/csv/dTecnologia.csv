@@ -1,0 +1,329 @@
+﻿Cod_Tecnologia;Tecnologia;Tipo
+T001;Hardware;Suporte & hardware
+T002;Redes de Computadores;Infraestrutura & redes
+T003;Inglês;Idiomas
+T004;Banco de Dados;Banco de dados
+T005;Windows;Suporte & hardware
+T006;SQL;Linguagem de programação
+T007;Pacote Office;Produtividade & office
+T008;Sistemas Operacionais;Suporte & hardware
+T009;Gestão de Chamados;Suporte & hardware
+T010;Git;Cloud & DevOps
+T011;Inteligência Artificial;Inteligência artificial
+T012;Python;Linguagem de programação
+T013;Excel;Produtividade & office
+T014;Segurança da Informação;Segurança
+T015;JavaScript;Linguagem de programação
+T016;Linux;Infraestrutura & redes
+T017;Manutenção Preventiva;Suporte & hardware
+T018;Análise de Dados;Dados & BI
+T019;Montagem e Manutenção de PCs;Suporte & hardware
+T020;API REST;Engenharia & qualidade de software
+T021;Engenharia de Software;Engenharia & qualidade de software
+T022;Metodologias Ágeis;Metodologias & gestão
+T023;Lógica de Programação;Engenharia & qualidade de software
+T024;Office 365;Produtividade & office
+T025;ERP;Sistemas & ERP
+T026;Infraestrutura de TI;Infraestrutura & redes
+T027;Power BI;Dados & BI
+T028;Active Directory;Infraestrutura & redes
+T029;Automação;Cloud & DevOps
+T030;Eletrônica;Suporte & hardware
+T031;SLA;Suporte & hardware
+T032;Java;Linguagem de programação
+T033;Backup;Infraestrutura & redes
+T034;Service Desk;Suporte & hardware
+T035;ITIL;Suporte & hardware
+T036;Testes Automatizados;Engenharia & qualidade de software
+T037;Help Desk;Suporte & hardware
+T038;Azure;Cloud & DevOps
+T039;AWS;Cloud & DevOps
+T040;Scrum;Metodologias & gestão
+T041;Planilhas;Produtividade & office
+T042;Suporte Remoto;Suporte & hardware
+T043;HTML;Framework / Biblioteca
+T044;CSS;Framework / Biblioteca
+T045;ITSM;Suporte & hardware
+T046;LLMs & IA Generativa;Inteligência artificial
+T047;React;Framework / Biblioteca
+T048;Suporte N1/N2;Suporte & hardware
+T049;Estrutura de Dados;Engenharia & qualidade de software
+T050;Copilots & Assistentes de IA;Inteligência artificial
+T051;Docker;Cloud & DevOps
+T052;CI/CD;Cloud & DevOps
+T053;TypeScript;Linguagem de programação
+T054;Jira;Produtividade & office
+T055;C#;Linguagem de programação
+T056;PostgreSQL;Banco de dados
+T057;APIs;Engenharia & qualidade de software
+T058;Node.js;Framework / Biblioteca
+T059;SQL Server;Banco de dados
+T060;CRM;Sistemas & ERP
+T061;Word;Produtividade & office
+T062;LGPD;Segurança
+T063;Firewall;Infraestrutura & redes
+T064;VPN;Infraestrutura & redes
+T065;.NET;Framework / Biblioteca
+T066;Antivírus;Suporte & hardware
+T067;Estatística;Dados & BI
+T068;SAP;Sistemas & ERP
+T069;Oracle;Banco de dados
+T070;Angular;Framework / Biblioteca
+T071;GCP;Cloud & DevOps
+T072;POO;Engenharia & qualidade de software
+T073;MySQL;Banco de dados
+T074;Windows Server;Infraestrutura & redes
+T075;Espanhol;Idiomas
+T076;ETL;Dados & BI
+T077;CFTV;Suporte & hardware
+T078;UX/UI;Design & UX
+T079;Testes Funcionais;Engenharia & qualidade de software
+T080;Clean Code;Engenharia & qualidade de software
+T081;Modelagem de Dados;Dados & BI
+T082;Cibersegurança;Segurança
+T083;BI;Dados & BI
+T084;Microserviços;Cloud & DevOps
+T085;Shell/Bash;Linguagem de programação
+T086;TOTVS;Sistemas & ERP
+T087;PHP;Linguagem de programação
+T088;ServiceNow;Suporte & hardware
+T089;Machine Learning;Inteligência artificial
+T090;Zabbix;Cloud & DevOps
+T091;VMware;Infraestrutura & redes
+T092;Agentes de IA & RAG;Inteligência artificial
+T093;Algoritmos;Engenharia & qualidade de software
+T094;SharePoint;Produtividade & office
+T095;IAM;Segurança
+T096;Microinformática;Suporte & hardware
+T097;Spring;Framework / Biblioteca
+T098;Next.js;Framework / Biblioteca
+T099;Grafana;Cloud & DevOps
+T100;SaaS;Cloud & DevOps
+T101;Kubernetes;Cloud & DevOps
+T102;GLPI;Suporte & hardware
+T103;MongoDB;Banco de dados
+T104;Qualidade de Software;Engenharia & qualidade de software
+T105;Automação Industrial;Suporte & hardware
+T106;OneDrive;Produtividade & office
+T107;Governança e Riscos (GRC);Segurança
+T108;Android;Framework / Biblioteca
+T109;Design Patterns;Engenharia & qualidade de software
+T110;SIEM/SOC;Segurança
+T111;Qualidade de Dados;Dados & BI
+T112;n8n;Cloud & DevOps
+T113;VoIP;Infraestrutura & redes
+T114;AutoCAD;Design & UX
+T115;Azure DevOps;Cloud & DevOps
+T116;Salesforce;Sistemas & ERP
+T117;Databricks;Dados & BI
+T118;Postman;Engenharia & qualidade de software
+T119;RPA;Cloud & DevOps
+T120;Go;Linguagem de programação
+T121;C++;Linguagem de programação
+T122;Figma;Design & UX
+T123;Tableau;Dados & BI
+T124;SOLID;Engenharia & qualidade de software
+T125;Vue.js;Framework / Biblioteca
+T126;Spark;Dados & BI
+T127;Terraform;Cloud & DevOps
+T128;Testes Manuais;Engenharia & qualidade de software
+T129;Pandas;Framework / Biblioteca
+T130;ISO 27001;Segurança
+T131;Zendesk;Suporte & hardware
+T132;Google Sheets;Produtividade & office
+T133;No-Code/Low-Code;Cloud & DevOps
+T134;DAX;Linguagem de programação
+T135;Selenium;Engenharia & qualidade de software
+T136;IoT;Infraestrutura & redes
+T137;Storage;Infraestrutura & redes
+T138;Elasticsearch;Banco de dados
+T139;Cisco;Infraestrutura & redes
+T140;iOS;Framework / Biblioteca
+T141;Kafka;Dados & BI
+T142;Sistemas Embarcados;Suporte & hardware
+T143;Data Lake;Dados & BI
+T144;Playwright;Engenharia & qualidade de software
+T145;Jenkins;Cloud & DevOps
+T146;Airflow;Dados & BI
+T147;Hyper-V;Infraestrutura & redes
+T148;RabbitMQ;Cloud & DevOps
+T149;Criptografia;Segurança
+T150;Serverless;Cloud & DevOps
+T151;Cypress;Engenharia & qualidade de software
+T152;Data Warehouse;Dados & BI
+T153;Looker;Dados & BI
+T154;Certificados Digitais;Segurança
+T155;Gestão de Vulnerabilidades;Segurança
+T156;Canva;Design & UX
+T157;PL/SQL;Linguagem de programação
+T158;OCI;Cloud & DevOps
+T159;React Native;Framework / Biblioteca
+T160;Redis;Banco de dados
+T161;Kotlin;Linguagem de programação
+T162;OAuth/JWT;Segurança
+T163;Flutter;Framework / Biblioteca
+T164;Confluence;Produtividade & office
+T165;Laravel;Framework / Biblioteca
+T166;JUnit;Engenharia & qualidade de software
+T167;Photoshop;Design & UX
+T168;Microcontroladores;Suporte & hardware
+T169;Ubiquiti;Infraestrutura & redes
+T170;Visual Basic/VBA;Linguagem de programação
+T171;AZ-900 (Azure Fundamentals);Cloud & DevOps
+T172;APM (Monitoramento de Aplicações);Cloud & DevOps
+T173;FastAPI;Framework / Biblioteca
+T174;UML;Engenharia & qualidade de software
+T175;AWS SQS;Cloud & DevOps
+T176;Firmware;Suporte & hardware
+T177;Microsoft Teams;Produtividade & office
+T178;BDD;Engenharia & qualidade de software
+T179;Django;Framework / Biblioteca
+T180;Illustrator;Design & UX
+T181;OLT/ONU/ONT;Infraestrutura & redes
+T182;BigQuery;Dados & BI
+T183;Hibernate;Framework / Biblioteca
+T184;Jest;Engenharia & qualidade de software
+T185;NestJS;Framework / Biblioteca
+T186;Delphi;Linguagem de programação
+T187;Clean Architecture;Engenharia & qualidade de software
+T188;SonarQube;Cloud & DevOps
+T189;TDD;Engenharia & qualidade de software
+T190;Datadog;Cloud & DevOps
+T191;Prometheus;Cloud & DevOps
+T192;Bancos Vetoriais;Banco de dados
+T193;Tailwind;Framework / Biblioteca
+T194;Supabase;Banco de dados
+T195;Ansible;Cloud & DevOps
+T196;SIP;Infraestrutura & redes
+T197;OpenAPI/Swagger;Engenharia & qualidade de software
+T198;CMDB;Suporte & hardware
+T199;Firebase;Banco de dados
+T200;Moodle;Sistemas & ERP
+T201;Flask;Framework / Biblioteca
+T202;Apex;Linguagem de programação
+T203;PABX;Infraestrutura & redes
+T204;Testes de Regressão;Engenharia & qualidade de software
+T205;COBOL;Linguagem de programação
+T206;GraphQL;Engenharia & qualidade de software
+T207;Snowflake;Dados & BI
+T208;Arquitetura de Dados;Dados & BI
+T209;DDD;Engenharia & qualidade de software
+T210;Entity Framework;Framework / Biblioteca
+T211;WebSockets;Engenharia & qualidade de software
+T212;Robótica;Suporte & hardware
+T213;Insomnia;Engenharia & qualidade de software
+T214;MVVM;Framework / Biblioteca
+T215;OTDR;Infraestrutura & redes
+T216;Scikit-Learn;Framework / Biblioteca
+T217;dbt;Dados & BI
+T218;jQuery;Framework / Biblioteca
+T219;T-SQL;Linguagem de programação
+T220;NumPy;Framework / Biblioteca
+T221;OWASP;Segurança
+T222;CTFL (ISTQB Foundation Level);Engenharia & qualidade de software
+T223;Express;Framework / Biblioteca
+T224;JavaEE;Framework / Biblioteca
+T225;Ruby;Linguagem de programação
+T226;Swift;Linguagem de programação
+T227;JMeter;Engenharia & qualidade de software
+T228;VTEX;Sistemas & ERP
+T229;SOQL;Linguagem de programação
+T230;Redshift;Dados & BI
+T231;Bootstrap;Framework / Biblioteca
+T232;Certificações Ágeis;Metodologias & gestão
+T233;DynamoDB;Banco de dados
+T234;LIMS;Sistemas & ERP
+T235;Microsoft Project;Produtividade & office
+T236;Ruby on Rails;Framework / Biblioteca
+T237;Premiere;Design & UX
+T238;ABAP;Linguagem de programação
+T239;Hadoop;Dados & BI
+T240;IP/MPLS;Infraestrutura & redes
+T241;InDesign;Design & UX
+T242;Nginx;Cloud & DevOps
+T243;Optical Power Meter;Infraestrutura & redes
+T244;Pytest;Engenharia & qualidade de software
+T245;Gherkin;Engenharia & qualidade de software
+T246;MariaDB;Banco de dados
+T247;Prisma;Framework / Biblioteca
+T248;After Effects;Design & UX
+T249;Pentest;Segurança
+T250;PyTorch;Framework / Biblioteca
+T251;SSO;Segurança
+T252;gRPC;Engenharia & qualidade de software
+T253;C;Linguagem de programação
+T254;Cloudflare;Cloud & DevOps
+T255;Dart;Linguagem de programação
+T256;PPPoE;Infraestrutura & redes
+T257;Qcertifica;Sistemas & ERP
+T258;Rust;Linguagem de programação
+T259;Scala;Linguagem de programação
+T260;TensorFlow;Framework / Biblioteca
+T261;ArgoCD;Cloud & DevOps
+T262;Data Storytelling;Dados & BI
+T263;SDH;Infraestrutura & redes
+T264;K6;Engenharia & qualidade de software
+T265;SQLite;Banco de dados
+T266;Assembly;Linguagem de programação
+T267;DWDM/CWDM;Infraestrutura & redes
+T268;Bitdefender;Segurança
+T269;CapCut;Design & UX
+T270;EAP/WBS;Metodologias & gestão
+T271;Expo;Framework / Biblioteca
+T272;Ionic;Framework / Biblioteca
+T273;Quarkus;Framework / Biblioteca
+T274;SBC (Session Border Controller);Infraestrutura & redes
+T275;Zoho;Sistemas & ERP
+T276;IXC;Infraestrutura & redes
+T277;Retool;Cloud & DevOps
+T278;Softswitch;Infraestrutura & redes
+T279;ZTE;Infraestrutura & redes
+T280;Corel Draw;Design & UX
+T281;Keras;Framework / Biblioteca
+T282;MATLAB;Linguagem de programação
+T283;Perl;Linguagem de programação
+T284;Sentry;Cloud & DevOps
+T285;Svelte;Framework / Biblioteca
+T286;Businessmap/Kanbanize;Produtividade & office
+T287;Helm;Cloud & DevOps
+T288;Micronaut;Framework / Biblioteca
+T289;Node-RED;Cloud & DevOps
+T290;Camunda;Cloud & DevOps
+T291;Fastify;Framework / Biblioteca
+T292;Groovy;Linguagem de programação
+T293;Objective-C;Linguagem de programação
+T294;Social Listening;Dados & BI
+T295;Stilingue;Dados & BI
+T296;Temporal.io;Framework / Biblioteca
+T297;TypeORM;Framework / Biblioteca
+T298;ALM/Octane;Engenharia & qualidade de software
+T299;Alamofire;Framework / Biblioteca
+T300;Clonezilla;Infraestrutura & redes
+T301;Elixir;Linguagem de programação
+T302;HubSoft;Infraestrutura & redes
+T303;NetNumen;Infraestrutura & redes
+T304;Padtec;Infraestrutura & redes
+T305;Progress 4GL;Linguagem de programação
+T306;Sprinklr;Dados & BI
+T307;VirtualBox;Cloud & DevOps
+T308;deco.cx;Framework / Biblioteca
+T309;Anaplan;Dados & BI
+T310;BER;Infraestrutura & redes
+T311;Cassandra;Banco de dados
+T312;Clojure;Linguagem de programação
+T313;CodeIgniter;Framework / Biblioteca
+T314;Curva S;Metodologias & gestão
+T315;Focco;Sistemas & ERP
+T316;G.709;Infraestrutura & redes
+T317;GMPLS;Infraestrutura & redes
+T318;Genesys;Sistemas & ERP
+T319;Haskell;Linguagem de programação
+T320;Huawei OSN;Infraestrutura & redes
+T321;Infinera;Infraestrutura & redes
+T322;Nuxt.js;Framework / Biblioteca
+T323;OTN;Infraestrutura & redes
+T324;PDVNET;Sistemas & ERP
+T325;Promob;Design & UX
+T326;ReactiveSwift;Framework / Biblioteca
+T327;Storyboard;Framework / Biblioteca
+T328;WireMock;Engenharia & qualidade de software

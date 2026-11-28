@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TechJobs_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1953ae03-81cf-57fa-b67d-fc22313eda05"
+  }
+}

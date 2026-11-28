@@ -1,0 +1,19 @@
+﻿Cod_Area;Area;Familia
+A01;Engenharia de Software;Desenvolvimento
+A02;Backend;Desenvolvimento
+A03;Frontend;Desenvolvimento
+A04;Fullstack;Desenvolvimento
+A05;Mobile;Desenvolvimento
+A06;Data;Dados & IA
+A07;Inteligência Artificial;Dados & IA
+A08;DevOps;Infraestrutura & Cloud
+A09;Infraestrutura / Redes;Infraestrutura & Cloud
+A10;Suporte Técnico;Suporte & Hardware
+A11;Service Desk / Help Desk;Suporte & Hardware
+A12;Field Service / Hardware;Suporte & Hardware
+A13;Hardware / Eletrônica;Suporte & Hardware
+A14;QA;Qualidade & Segurança
+A15;Segurança;Qualidade & Segurança
+A16;Sistemas / ERP;Sistemas & Negócio
+A17;Design / UI / UX;Design
+A18;Outros/TI Geral;Outros

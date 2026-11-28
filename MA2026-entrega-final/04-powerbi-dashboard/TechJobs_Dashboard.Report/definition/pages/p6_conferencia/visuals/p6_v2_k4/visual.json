@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p6_v2_k4",
+  "position": {
+    "x": 16,
+    "y": 358,
+    "z": 1000,
+    "height": 350,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fonte"
+                    }
+                  },
+                  "Property": "cod_fonte"
+                }
+              },
+              "queryRef": "dim_fonte.cod_fonte",
+              "nativeQueryRef": "cod_fonte",
+              "displayName": "cod_fonte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fonte"
+                    }
+                  },
+                  "Property": "fonte"
+                }
+              },
+              "queryRef": "dim_fonte.fonte",
+              "nativeQueryRef": "fonte",
+              "displayName": "fonte"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios",
+              "nativeQueryRef": "Anúncios",
+              "displayName": "anuncios"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Vagas Distintas"
+                }
+              },
+              "queryRef": "_Medidas.Vagas Distintas",
+              "nativeQueryRef": "Vagas Distintas",
+              "displayName": "vagas_distintas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Empresas Anunciantes"
+                }
+              },
+              "queryRef": "_Medidas.Empresas Anunciantes",
+              "nativeQueryRef": "Empresas Anunciantes",
+              "displayName": "empresas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Anúncios com Skills"
+                }
+              },
+              "queryRef": "_Medidas.Anúncios com Skills",
+              "nativeQueryRef": "Anúncios com Skills",
+              "displayName": "anuncios_com_skills"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Menções de Tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Menções de Tecnologia",
+              "nativeQueryRef": "Menções de Tecnologia",
+              "displayName": "mencoes"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Os anúncios por fonte batem com a K4 da Etapa IV?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

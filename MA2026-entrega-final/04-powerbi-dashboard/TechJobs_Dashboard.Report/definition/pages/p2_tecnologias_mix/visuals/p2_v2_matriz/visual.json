@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2_v2_matriz",
+  "position": {
+    "x": 428,
+    "y": 456,
+    "z": 9000,
+    "height": 252,
+    "width": 836,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tecnologia"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "dim_tecnologia.tipo",
+              "nativeQueryRef": "tipo",
+              "displayName": "Categoria técnica"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tecnologia"
+                    }
+                  },
+                  "Property": "tecnologia"
+                }
+              },
+              "queryRef": "dim_tecnologia.tecnologia",
+              "nativeQueryRef": "tecnologia",
+              "displayName": "Tecnologia"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "familia"
+                }
+              },
+              "queryRef": "dim_area.familia",
+              "nativeQueryRef": "familia",
+              "displayName": "Família da área"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Vagas que Pedem"
+                }
+              },
+              "queryRef": "_Medidas.% Vagas que Pedem",
+              "nativeQueryRef": "% Vagas que Pedem",
+              "displayName": "% das vagas"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Como a demanda por categoria técnica muda entre as famílias de áreas?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

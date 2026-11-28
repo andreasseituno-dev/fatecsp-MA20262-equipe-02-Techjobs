@@ -1,0 +1,326 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p6_v1_conf",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 0,
+    "height": 330,
+    "width": 1248,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_vagas"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_vagas",
+              "nativeQueryRef": "Conf Linhas fato_vagas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_vaga_tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_vaga_tecnologia",
+              "nativeQueryRef": "Conf Linhas fato_vaga_tecnologia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_pesquisa"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_pesquisa",
+              "nativeQueryRef": "Conf Linhas fato_pesquisa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_vaga_global"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_vaga_global",
+              "nativeQueryRef": "Conf Linhas fato_vaga_global"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Fonte"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Fonte",
+              "nativeQueryRef": "Conf Vagas sem Fonte"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Empresa"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Empresa",
+              "nativeQueryRef": "Conf Vagas sem Empresa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Área"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Área",
+              "nativeQueryRef": "Conf Vagas sem Área"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Senioridade"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Senioridade",
+              "nativeQueryRef": "Conf Vagas sem Senioridade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Modalidade"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Modalidade",
+              "nativeQueryRef": "Conf Vagas sem Modalidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem UF"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem UF",
+              "nativeQueryRef": "Conf Vagas sem UF"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Vagas sem Data"
+                }
+              },
+              "queryRef": "_Medidas.Conf Vagas sem Data",
+              "nativeQueryRef": "Conf Vagas sem Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Ponte sem Tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Conf Ponte sem Tecnologia",
+              "nativeQueryRef": "Conf Ponte sem Tecnologia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Ponte sem Data"
+                }
+              },
+              "queryRef": "_Medidas.Conf Ponte sem Data",
+              "nativeQueryRef": "Conf Ponte sem Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Pesquisa sem Área"
+                }
+              },
+              "queryRef": "_Medidas.Conf Pesquisa sem Área",
+              "nativeQueryRef": "Conf Pesquisa sem Área"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Pesquisa sem Senioridade"
+                }
+              },
+              "queryRef": "_Medidas.Conf Pesquisa sem Senioridade",
+              "nativeQueryRef": "Conf Pesquisa sem Senioridade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Pesquisa sem Modalidade"
+                }
+              },
+              "queryRef": "_Medidas.Conf Pesquisa sem Modalidade",
+              "nativeQueryRef": "Conf Pesquisa sem Modalidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Pesquisa sem UF"
+                }
+              },
+              "queryRef": "_Medidas.Conf Pesquisa sem UF",
+              "nativeQueryRef": "Conf Pesquisa sem UF"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Global sem Tecnologia"
+                }
+              },
+              "queryRef": "_Medidas.Conf Global sem Tecnologia",
+              "nativeQueryRef": "Conf Global sem Tecnologia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf PK Duplicada"
+                }
+              },
+              "queryRef": "_Medidas.Conf PK Duplicada",
+              "nativeQueryRef": "Conf PK Duplicada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Dif Skills"
+                }
+              },
+              "queryRef": "_Medidas.Conf Dif Skills",
+              "nativeQueryRef": "Conf Dif Skills"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Todas as medidas Conf devem ser 0, exceto as contagens de linhas (9.564 / 62.796 / 8.087 / 24). Compare a tabela com K4 de 05-sql/evidencias.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

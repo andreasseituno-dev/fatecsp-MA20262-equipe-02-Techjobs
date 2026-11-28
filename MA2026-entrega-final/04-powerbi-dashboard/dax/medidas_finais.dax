@@ -1,0 +1,190 @@
+// =============================================================
+// medidas_finais.dax -- Etapa V (Power BI) -- TechJobs Insight
+// ILP590 -- Fatec Sao Paulo. Origem: medidas da Etapa III (Power Pivot),
+// com fVagas -> fato_vagas, fVagaTecnologia -> fato_vaga_tecnologia,
+// fPesquisa -> fato_pesquisa, dCalendario -> dim_tempo, d* -> dim_* (views da Etapa IV).
+// GERADO por scripts/gerar_pbip.py a partir de scripts/modelo.py: e exatamente
+// o que esta no modelo (TechJobs_Dashboard.SemanticModel). Cole na exibicao
+// [DAX] do Power BI: o EVALUATE no fim mostra os KPIs da rede (= K5 da Etapa IV).
+// =============================================================
+DEFINE
+    // ---------- 01 Vagas ----------
+    MEASURE '_Medidas'[Anúncios] = COUNTROWS ( fato_vagas )
+    MEASURE '_Medidas'[Vagas Distintas] = DISTINCTCOUNT ( fato_vagas[chave_vaga] )
+    MEASURE '_Medidas'[% Repostagem] = DIVIDE ( CALCULATE ( [Anúncios], fato_vagas[repostagem] = "Sim" ), [Anúncios] )
+    MEASURE '_Medidas'[Empresas Anunciantes] = DISTINCTCOUNT ( fato_vagas[cod_empresa] )
+    MEASURE '_Medidas'[Média Mensal da Área] =
+        DIVIDE (
+            CALCULATE ( [Anúncios], ALL ( dim_tempo ) ),
+            CALCULATE ( DISTINCTCOUNT ( dim_tempo[ano_mes] ), ALL ( dim_tempo ) )
+        )
+    MEASURE '_Medidas'[% da Média Mensal] =
+        IF (
+            NOT ISBLANK ( [Média Mensal da Área] ),
+            DIVIDE ( [Anúncios] + 0, [Média Mensal da Área] )
+        )
+    MEASURE '_Medidas'[Cor % da Média Mensal] =
+        VAR p = [% da Média Mensal]
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( p ), "#EDEDED",
+                p < 0.5, "#E8A0A0",
+                p < 1, "#F6D98B",
+                "#A9D6A3"
+            )
+    // ---------- 02 Tempo ----------
+    MEASURE '_Medidas'[Anúncios Mês Anterior] = CALCULATE ( [Anúncios], DATEADD ( dim_tempo[data], -1, MONTH ) )
+    MEASURE '_Medidas'[Cresc. MoM %] =
+        VAR Atual = [Anúncios]
+        VAR Anterior = [Anúncios Mês Anterior]
+        RETURN
+            IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+    MEASURE '_Medidas'[Anúncios Acumulados no Ano] = TOTALYTD ( [Anúncios], dim_tempo[data] )
+    // ---------- 03 Modalidade ----------
+    MEASURE '_Medidas'[Anúncios Remotos] = CALCULATE ( [Anúncios], dim_modalidade[modalidade] = "Remoto" )
+    MEASURE '_Medidas'[Anúncios com Modalidade] = CALCULATE ( [Anúncios], dim_modalidade[modalidade] <> "Não informado" )
+    MEASURE '_Medidas'[% Remoto (Vagas)] = DIVIDE ( [Anúncios Remotos], [Anúncios com Modalidade] )
+    MEASURE '_Medidas'[% Modalidade Informada] = DIVIDE ( [Anúncios com Modalidade], CALCULATE ( [Anúncios], ALL ( dim_modalidade ) ) )
+    MEASURE '_Medidas'[% do Total de Modalidades] = DIVIDE ( [Anúncios], CALCULATE ( [Anúncios], ALL ( dim_modalidade ) ) )
+    // ---------- 04 Tecnologias ----------
+    MEASURE '_Medidas'[Menções de Tecnologia] = COUNTROWS ( fato_vaga_tecnologia )
+    MEASURE '_Medidas'[Anúncios com Skills] = DISTINCTCOUNT ( fato_vaga_tecnologia[id_vaga] )
+    MEASURE '_Medidas'[% Vagas que Pedem] = DIVIDE ( [Anúncios com Skills], CALCULATE ( [Anúncios com Skills], ALL ( dim_tecnologia ) ) )
+    MEASURE '_Medidas'[Ranking Tecnologia] =
+        IF (
+            ISINSCOPE ( dim_tecnologia[tecnologia] ),
+            RANKX ( ALLSELECTED ( dim_tecnologia[tecnologia] ), [Menções de Tecnologia], , DESC, DENSE )
+        )
+    MEASURE '_Medidas'[% Vagas que Pedem (Top 10)] =
+        VAR Posicao = [Ranking Tecnologia]
+        RETURN
+            IF ( NOT ISBLANK ( Posicao ) && Posicao <= 10, [% Vagas que Pedem] )
+    MEASURE '_Medidas'[Skills por Vaga] = DIVIDE ( [Menções de Tecnologia], [Anúncios com Skills] )
+    MEASURE '_Medidas'[% Vagas Pedem Python] = CALCULATE ( [% Vagas que Pedem], dim_tecnologia[tecnologia] = "Python" )
+    MEASURE '_Medidas'[% Vagas Pedem SQL] = CALCULATE ( [% Vagas que Pedem], dim_tecnologia[tecnologia] = "SQL" )
+    MEASURE '_Medidas'[Cor Família] =
+        SWITCH (
+            SELECTEDVALUE ( dim_area[familia] ),
+            "Desenvolvimento", "#2F6DB5",
+            "Dados & IA", "#7B3FA0",
+            "Infraestrutura & Cloud", "#2E8B8B",
+            "Suporte & Hardware", "#C8962E",
+            "Qualidade & Segurança", "#B5452B",
+            "Sistemas & Negócio", "#6E8B3D",
+            "Design", "#D46A9F",
+            "#7F7F7F"
+        )
+    // ---------- 05 Pesquisa ----------
+    MEASURE '_Medidas'[Respondentes] = COUNTROWS ( fato_pesquisa )
+    MEASURE '_Medidas'[Salário Médio (Pesquisa)] = AVERAGE ( fato_pesquisa[salario_estimado] )
+    MEASURE '_Medidas'[Salário Mediano (Pesquisa)] = MEDIAN ( fato_pesquisa[salario_estimado] )
+    MEASURE '_Medidas'[Salário Júnior (Pesquisa)] = CALCULATE ( [Salário Médio (Pesquisa)], dim_senioridade[senioridade] = "Júnior" )
+    MEASURE '_Medidas'[Variação Salarial 2024-2025 %] =
+        VAR S25 = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2025 )
+        VAR S24 = CALCULATE ( [Salário Médio (Pesquisa)], fato_pesquisa[ano_pesquisa] = 2024 )
+        RETURN
+            DIVIDE ( S25 - S24, S24 )
+    MEASURE '_Medidas'[% Remoto (Profissionais)] =
+        DIVIDE (
+            CALCULATE ( [Respondentes], dim_modalidade[modalidade] = "Remoto" ),
+            CALCULATE ( [Respondentes], dim_modalidade[modalidade] <> "Não informado" )
+        )
+    MEASURE '_Medidas'[Gap Remoto (p.p.)] =
+        VAR Prof = [% Remoto (Profissionais)]
+        VAR Vagas = [% Remoto (Vagas)]
+        RETURN
+            IF ( NOT ISBLANK ( Prof ) && NOT ISBLANK ( Vagas ), Prof - Vagas )
+    MEASURE '_Medidas'[% Usa Python (Profissionais)] =
+        DIVIDE (
+            CALCULATE ( [Respondentes], fato_pesquisa[usa_python] = 1 ),
+            CALCULATE ( [Respondentes], NOT ISBLANK ( fato_pesquisa[usa_python] ) )
+        )
+    MEASURE '_Medidas'[% Usa SQL (Profissionais)] =
+        DIVIDE (
+            CALCULATE ( [Respondentes], fato_pesquisa[usa_sql] = 1 ),
+            CALCULATE ( [Respondentes], NOT ISBLANK ( fato_pesquisa[usa_sql] ) )
+        )
+    // ---------- 06 Global ----------
+    MEASURE '_Medidas'[Vagas Globais] = COUNTROWS ( fato_vaga_global )
+    MEASURE '_Medidas'[Vagas Globais com Skills] = DISTINCTCOUNT ( fato_vaga_global_tecnologia[id_vaga_global] )
+    MEASURE '_Medidas'[Menções Globais] = COUNTROWS ( fato_vaga_global_tecnologia )
+    MEASURE '_Medidas'[% Vagas Globais que Pedem] =
+        DIVIDE (
+            [Vagas Globais com Skills],
+            CALCULATE ( [Vagas Globais com Skills], ALL ( dim_tecnologia ) )
+        )
+    MEASURE '_Medidas'[% Vagas que Pedem (com Demanda Global)] = IF ( NOT ISBLANK ( [Vagas Globais com Skills] ), [% Vagas que Pedem] + 0 )
+    MEASURE '_Medidas'[Gap Global (p.p.)] =
+        IF (
+            NOT ISBLANK ( [% Vagas Globais que Pedem] ),
+            [% Vagas Globais que Pedem] - ( [% Vagas que Pedem] + 0 )
+        )
+    MEASURE '_Medidas'[Status Dados Globais] =
+        VAR Simulados = CALCULATE ( COUNTROWS ( fato_vaga_global ), fato_vaga_global[fonte_api] = "SIMULADO" )
+        VAR Coleta = MAX ( fato_vaga_global[data_coleta] )
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( [Vagas Globais] ), "Sem vagas globais carregadas -- etapa de APIs pendente",
+                Simulados > 0, "Vagas globais SIMULADAS -- etapa de APIs pendente (não tire conclusões)",
+                "Vagas globais reais -- API Remotive, coleta de " & FORMAT ( Coleta, "dd/MM/yyyy" )
+            )
+    // ---------- 07 Mapa ----------
+    MEASURE '_Medidas'[Latitude UF] = IF ( NOT ISBLANK ( [Anúncios] ), MIN ( dim_uf[latitude] ) )
+    MEASURE '_Medidas'[Longitude UF] = IF ( NOT ISBLANK ( [Anúncios] ), MIN ( dim_uf[longitude] ) )
+    // ---------- 08 Rótulos ----------
+    MEASURE '_Medidas'[Título Executiva] =
+        "Como está a oferta de vagas de TI? -- "
+            & SELECTEDVALUE ( dim_area[area], "todas as áreas" )
+    MEASURE '_Medidas'[Período Selecionado] =
+        VAR Ini = CALCULATE ( MIN ( fato_vagas[data] ) )
+        VAR Fim = CALCULATE ( MAX ( fato_vagas[data] ) )
+        RETURN
+            IF (
+                ISBLANK ( Ini ),
+                "Sem anúncios no período",
+                "Anúncios publicados de " & FORMAT ( Ini, "dd/MM/yyyy" ) & " a " & FORMAT ( Fim, "dd/MM/yyyy" )
+            )
+    MEASURE '_Medidas'[Título Detalhe Área] = "Por que a área " & SELECTEDVALUE ( dim_area[area], "selecionada" ) & " está assim?" 
+    MEASURE '_Medidas'[Título Dica Área] = SELECTEDVALUE ( dim_area[area], "Várias áreas" )
+    // ---------- 99 Conferência ----------
+    MEASURE '_Medidas'[Conf Linhas fato_vagas] = COUNTROWS ( fato_vagas )
+    MEASURE '_Medidas'[Conf Linhas fato_vaga_tecnologia] = COUNTROWS ( fato_vaga_tecnologia )
+    MEASURE '_Medidas'[Conf Linhas fato_pesquisa] = COUNTROWS ( fato_pesquisa )
+    MEASURE '_Medidas'[Conf Linhas fato_vaga_global] = COUNTROWS ( fato_vaga_global ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Fonte] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_fonte[fonte] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Empresa] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_empresa[empresa] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Área] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_area[area] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Senioridade] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_senioridade[ordem] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Modalidade] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_modalidade[descricao] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem UF] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_uf[regiao] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Vagas sem Data] = COUNTROWS ( FILTER ( fato_vagas, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Ponte sem Tecnologia] = COUNTROWS ( FILTER ( fato_vaga_tecnologia, ISBLANK ( RELATED ( dim_tecnologia[tecnologia] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Ponte sem Data] = COUNTROWS ( FILTER ( fato_vaga_tecnologia, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Pesquisa sem Área] = COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_area[area] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Pesquisa sem Senioridade] = COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_senioridade[ordem] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Pesquisa sem Modalidade] = COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_modalidade[descricao] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Pesquisa sem UF] = COUNTROWS ( FILTER ( fato_pesquisa, ISBLANK ( RELATED ( dim_uf[regiao] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Global sem Tecnologia] = COUNTROWS ( FILTER ( fato_vaga_global_tecnologia, ISBLANK ( RELATED ( dim_tecnologia[tecnologia] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf PK Duplicada] =
+        ( COUNTROWS ( dim_fonte ) - DISTINCTCOUNT ( dim_fonte[cod_fonte] ) )
+            + ( COUNTROWS ( dim_empresa ) - DISTINCTCOUNT ( dim_empresa[cod_empresa] ) )
+            + ( COUNTROWS ( dim_area ) - DISTINCTCOUNT ( dim_area[cod_area] ) )
+            + ( COUNTROWS ( dim_senioridade ) - DISTINCTCOUNT ( dim_senioridade[senioridade] ) )
+            + ( COUNTROWS ( dim_modalidade ) - DISTINCTCOUNT ( dim_modalidade[modalidade] ) )
+            + ( COUNTROWS ( dim_uf ) - DISTINCTCOUNT ( dim_uf[uf] ) )
+            + ( COUNTROWS ( dim_tecnologia ) - DISTINCTCOUNT ( dim_tecnologia[cod_tecnologia] ) )
+            + ( COUNTROWS ( dim_tempo ) - DISTINCTCOUNT ( dim_tempo[data] ) )
+    MEASURE '_Medidas'[Conf Dif Skills] = SUM ( fato_vagas[qtd_skills] ) - [Menções de Tecnologia]
+
+// Teste rapido: KPIs da rede (devem bater com K5 da Etapa IV)
+EVALUATE
+ROW (
+    "Anuncios", [Anúncios],
+    "Vagas Distintas", [Vagas Distintas],
+    "Pct Remoto Vagas", [% Remoto (Vagas)],
+    "Skills por Vaga", [Skills por Vaga],
+    "Salario Medio", [Salário Médio (Pesquisa)],
+    "Gap Remoto", [Gap Remoto (p.p.)]
+)
